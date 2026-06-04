@@ -26,7 +26,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Tulis Berita Desa Baru</h1>
                 <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl opacity-90">
-                    Publikasikan informasi, pengumuman, atau agenda kegiatan desa terbaru untuk warga Desa Pakukerto. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
+                    Publikasikan informasi, pengumuman, atau agenda kegiatan desa terbaru untuk warga Desa Tutur. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
                 </p>
             </div>
         </div>
@@ -50,7 +50,7 @@
                     label="Judul Berita" 
                     name="judul" 
                     :value="old('judul')" 
-                    placeholder="Contoh: Kerja Bakti Massal Menyambut HUT RI di Desa Pakukerto" 
+                    placeholder="Contoh: Kerja Bakti Massal Menyambut HUT RI di Desa Tutur" 
                     required 
                 />
 

@@ -51,7 +51,7 @@
                     label="Nama Destinasi Wisata" 
                     name="nama_wisata" 
                     :value="old('nama_wisata', $wisata->nama_wisata)" 
-                    placeholder="Contoh: Danau Biru Desa Pakukerto" 
+                    placeholder="Contoh: Danau Biru Desa Tutur" 
                     required 
                 />
 

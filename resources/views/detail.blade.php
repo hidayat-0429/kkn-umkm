@@ -1,135 +1,202 @@
 @extends('layouts.app')
 
-@section('title', $umkm->nama_umkm . ' - UMKM Desa Pakukerto')
+@section('title', $umkm->nama_umkm . ' - UMKM Desa Tutur')
 
 @section('content')
 
-<section class="container mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+<style>
+    @keyframes fadeInUp {
+        from { opacity:0; transform:translateY(20px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    .afu { opacity:0; animation:fadeInUp .65s cubic-bezier(.16,1,.3,1) forwards; }
+    .d1{animation-delay:80ms} .d2{animation-delay:200ms}
+    .info-row { display:flex; align-items:flex-start; gap:14px; padding-bottom:16px; border-bottom:1px solid #f1f5f9; }
+    .info-row:last-child { border-bottom:none; padding-bottom:0; }
+    .info-icon { width:38px; height:38px; background:#f0fdf4; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+</style>
 
-    <div class="mb-6 lg:mb-8">
-        <a
-            href="{{ route('umkm') }}"
-            class="inline-flex items-center gap-2.5 bg-white border border-slate-200/80 text-slate-600 hover:text-emerald-600 hover:border-emerald-500 hover:shadow-lg hover:shadow-slate-100 transition-all duration-300 px-5 py-3 rounded-2xl text-sm font-semibold group"
-        >
-            <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
-            Kembali ke Katalog
-        </a>
+{{-- BREADCRUMB --}}
+<div class="bg-white border-b border-slate-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400">
+            <a href="{{ route('home') }}" class="hover:text-emerald-600 transition-colors">Beranda</a>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <a href="{{ route('umkm') }}" class="hover:text-emerald-600 transition-colors">Katalog UMKM</a>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span class="text-slate-700 font-bold truncate max-w-[200px]">{{ $umkm->nama_umkm }}</span>
+        </nav>
     </div>
+</div>
 
-    <div class="bg-white rounded-[32px] overflow-hidden shadow-xl shadow-slate-200/40 border border-slate-100">
-        <div class="grid lg:grid-cols-12">
+<div class="bg-slate-50 min-h-screen py-8 lg:py-14">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div class="lg:col-span-5 relative bg-slate-50 h-64 sm:h-80 lg:h-auto flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-100">
-                <img
-                    src="{{ $umkm->foto ? asset('storage/' . $umkm->foto) : asset('images/no-image.png') }}"
-                    alt="{{ $umkm->nama_umkm }}"
-                    class="w-full h-full object-cover transition duration-700 hover:scale-105 filter brightness-95"
-                    {{-- UPGRADE 1: Tambah proteksi onerror agar jika file di storage hilang, tidak muncul ikon gambar rusak --}}
-                    onerror="this.src='https://images.unsplash.com/photo-1563013544-824ae1d704d3?q=80&w=1000'"
-                >
-                <div class="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-bold text-slate-800 shadow-sm border border-slate-200/40 uppercase tracking-wider flex items-center gap-2">
-                    <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M6 20h12a2 2 0 002-2V8a2 2 0 00-2-2H9.828a2 2 0 00-1.414.586l-3.828 3.828A2 2 0 004 11.828V18a2 2 0 002 2z" />
-                    </svg>
-                    {{ $umkm->kategori }}
-                </div>
-            </div>
+        {{-- BACK LINK --}}
+        <div class="mb-6 max-w-6xl mx-auto afu d1">
+            <a href="{{ route('umkm') }}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-600 transition-colors group">
+                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Katalog UMKM
+            </a>
+        </div>
 
-            <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between bg-white">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-200/40 uppercase tracking-wide">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                        Mitra Binaan Desa Pakukerto
-                    </span>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
 
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-4 tracking-tight leading-tight">
-                        {{ $umkm->nama_umkm }}
-                    </h1>
+            {{-- LEFT: FOTO + DESKRIPSI --}}
+            <div class="lg:col-span-7 space-y-6 afu d1">
 
-                    <div class="mt-6 pt-6 border-t border-slate-100">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Profil & Deskripsi Produk</h4>
-                        <p class="text-slate-600 leading-relaxed text-justify whitespace-pre-line text-sm sm:text-base">
-                            {{ $umkm->deskripsi }}
-                        </p>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-4 mt-8">
-                        <div class="bg-slate-50/60 border border-slate-100/80 rounded-2xl p-4 flex gap-3.5 items-start">
-                            <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0 shadow-sm">
-                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pemilik Usaha</p>
-                                {{-- PERBAIKAN 2: Mengubah $umkm->pemilik menjadi $umkm->nama_pemilik (Sesuaikan dengan nama kolom database kamu) --}}
-                                <p class="font-bold text-slate-800 text-sm mt-0.5">{{ $umkm->nama_pemilik ?? $umkm->pemilik }}</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-50/60 border border-slate-100/80 rounded-2xl p-4 flex gap-3.5 items-start">
-                            <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0 shadow-sm">
-                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Nomor WhatsApp</p>
-                                <p class="font-bold text-slate-800 text-sm mt-0.5 tracking-wide">{{ $umkm->whatsapp }}</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-50/60 border border-slate-100/80 rounded-2xl p-4 sm:col-span-2 flex gap-3.5 items-start">
-                            <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/60 flex items-center justify-center text-slate-400 shrink-0 shadow-sm">
-                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Alamat Operasional Rumah/Toko</p>
-                                <p class="font-semibold text-slate-700 text-xs sm:text-sm mt-0.5 leading-relaxed">{{ $umkm->alamat }}</p>
-                            </div>
-                        </div>
+                {{-- Foto Card --}}
+                <div class="bg-white p-3 rounded-3xl shadow-lg shadow-slate-200/40 border border-slate-100/80 overflow-hidden group">
+                    <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-100">
+                        <img
+                            src="{{ $umkm->foto ? asset('storage/' . $umkm->foto) : '' }}"
+                            alt="{{ $umkm->nama_umkm }}"
+                            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                            onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200'"
+                        >
+                        @if($umkm->kategori)
+                        <span class="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-sm text-white text-[10px] font-black px-3 py-1.5 rounded-xl uppercase tracking-wider">
+                            {{ $umkm->kategori }}
+                        </span>
+                        @endif
+                        <span class="absolute top-4 right-4 bg-emerald-500/90 backdrop-blur-sm text-white text-[10px] font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                            Aktif Berproduksi
+                        </span>
                     </div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-3.5 mt-10 pt-6 border-t border-slate-100">
-                    @php
-                        $cleanPhone = preg_replace('/[^0-9]/', '', $umkm->whatsapp);
-                        if (str_starts_with($cleanPhone, '0')) {
-                            $cleanPhone = '62' . substr($cleanPhone, 1);
-                        }
-                        
-                        $message = urlencode("Halo, saya melihat profil UMKM Anda di Website Portal Desa Pakukerto. Saya tertarik untuk memesan atau mengetahui lebih lanjut mengenai produk: *" . $umkm->nama_umkm . "*.");
-                    @endphp
+                {{-- Deskripsi Card --}}
+                <div class="bg-white p-7 sm:p-9 rounded-3xl shadow-lg shadow-slate-200/40 border border-slate-100/80">
+                    <h2 class="text-base font-black text-slate-900 uppercase tracking-widest flex items-center gap-2.5 mb-5">
+                        <span class="w-1 h-5 bg-teal-500 rounded-full"></span>
+                        Profil & Deskripsi Produk
+                    </h2>
+                    <div class="text-slate-600 text-sm sm:text-[15px] leading-relaxed space-y-4 font-medium">
+                        {!! nl2br(e($umkm->deskripsi)) !!}
+                    </div>
+                </div>
 
-                    <a
-                        href="https://wa.me/{{ $cleanPhone }}?text={{ $message }}"
-                        target="_blank"
-                        class="flex-1 inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-emerald-600/20 active:scale-[0.99] transition duration-200 text-sm tracking-wide"
-                    >
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                        </svg>
-                        Hubungi & Pesan via WA
-                    </a>
-
-                    <a
-                        href="{{ route('umkm') }}"
-                        class="inline-flex items-center justify-center border border-slate-200 text-slate-500 hover:text-emerald-600 hover:bg-slate-50 font-semibold px-6 py-4 rounded-xl active:scale-[0.99] transition duration-200 text-sm"
-                    >
-                        Jelajahi Toko Lain
-                    </a>
+                {{-- Tips Berbelanja --}}
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50/50 border border-emerald-100 p-6 rounded-3xl">
+                    <h4 class="text-xs font-black text-emerald-800 uppercase tracking-widest mb-4 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        Tips Berbelanja Aman
+                    </h4>
+                    <ul class="text-xs text-emerald-800/80 space-y-2.5 font-medium">
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-black mt-0.5">✓</span> Hubungi pemilik via WA untuk memastikan ketersediaan stok terbaru.</li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-black mt-0.5">✓</span> Tanyakan varian, ukuran, dan sistem pengiriman sebelum memesan.</li>
+                        <li class="flex items-start gap-2"><span class="text-emerald-500 font-black mt-0.5">✓</span> Setiap pembelian langsung mendukung kesejahteraan warga Desa Tutur.</li>
+                    </ul>
                 </div>
 
             </div>
 
+            {{-- RIGHT: INFO + CTA (sticky) --}}
+            <div class="lg:col-span-5 space-y-5 afu d2 lg:sticky lg:top-24">
+
+                {{-- Main Info Card --}}
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100/80 overflow-hidden">
+                    {{-- Header --}}
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-6">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full mb-3">
+                            <span class="w-1 h-1 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Mitra Resmi Desa Tutur
+                        </span>
+                        <h1 class="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
+                            {{ $umkm->nama_umkm }}
+                        </h1>
+                    </div>
+
+                    {{-- Info list --}}
+                    <div class="p-6 space-y-5">
+
+                        {{-- Pemilik --}}
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">Pemilik Usaha</p>
+                                <p class="text-sm font-black text-slate-900 mt-0.5">{{ $umkm->nama_pemilik ?? $umkm->pemilik }}</p>
+                            </div>
+                        </div>
+
+                        {{-- WhatsApp --}}
+                        @if($umkm->whatsapp)
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">WhatsApp</p>
+                                <p class="text-sm font-black text-slate-900 mt-0.5">{{ $umkm->whatsapp }}</p>
+                            </div>
+                        </div>
+                        @endif
+
+                        {{-- Alamat --}}
+                        @if($umkm->alamat)
+                        <div class="info-row">
+                            <div class="info-icon">
+                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">Alamat</p>
+                                <p class="text-sm font-semibold text-slate-700 mt-0.5 leading-relaxed">{{ $umkm->alamat }}</p>
+                            </div>
+                        </div>
+                        @endif
+
+                        {{-- Status --}}
+                        <div>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2">Status Produksi</p>
+                            <span class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-black px-3.5 py-2 rounded-xl">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Aktif Menerima Pesanan
+                            </span>
+                        </div>
+                    </div>
+
+                    {{-- CTA Buttons --}}
+                    <div class="px-6 pb-6 space-y-3">
+                        @php
+                            $phone = preg_replace('/[^0-9]/', '', $umkm->whatsapp ?? '');
+                            if (str_starts_with($phone, '0')) $phone = '62' . substr($phone, 1);
+                            $msg = urlencode("Halo, saya melihat profil *".$umkm->nama_umkm."* di Portal Desa Tutur. Saya tertarik untuk memesan/bertanya lebih lanjut tentang produk ini. 🙏");
+                        @endphp
+                        @if($phone)
+                        <a href="https://wa.me/{{ $phone }}?text={{ $msg }}" target="_blank"
+                           class="flex items-center justify-center gap-2.5 w-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black py-4 rounded-2xl shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                            Hubungi & Pesan via WhatsApp
+                        </a>
+                        @endif
+                        <a href="{{ route('umkm') }}" class="flex items-center justify-center w-full text-sm font-bold border border-slate-200 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 hover:border-emerald-200 py-3.5 rounded-2xl transition-all duration-200">
+                            ← Jelajahi UMKM Lainnya
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Share Card --}}
+                <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm">
+                    <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-3">Bagikan Produk Ini</p>
+                    <div class="flex gap-2">
+                        <a href="https://wa.me/?text={{ urlencode('Cek produk UMKM keren dari Desa Tutur: '.$umkm->nama_umkm.' - '.url()->current()) }}" target="_blank"
+                           class="flex-1 flex items-center justify-center gap-2 bg-[#25D366] hover:opacity-90 text-white text-xs font-bold py-2.5 rounded-xl transition-opacity">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+                            WA
+                        </a>
+                        <button onclick="navigator.clipboard.writeText(window.location.href); this.textContent='✓ Disalin!'; setTimeout(()=>this.textContent='Salin Link',2000)"
+                                class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold py-2.5 rounded-xl transition-colors">
+                            Salin Link
+                        </button>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
-
-</section>
+</div>
 
 @endsection

@@ -26,7 +26,7 @@
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Tambah Destinasi Baru</h1>
                 <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl opacity-90">
-                    Publikasikan informasi destinasi wisata baru di Desa Pakukerto. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
+                    Publikasikan informasi destinasi wisata baru di Desa Tutur. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
                 </p>
             </div>
         </div>
@@ -50,7 +50,7 @@
                     label="Nama Destinasi Wisata" 
                     name="nama_wisata" 
                     :value="old('nama_wisata')" 
-                    placeholder="Contoh: Danau Biru Desa Pakukerto" 
+                    placeholder="Contoh: Danau Biru Desa Tutur" 
                     required 
                 />
 

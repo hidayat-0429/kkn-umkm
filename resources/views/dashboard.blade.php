@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Panel Dashboard Admin - Desa Pakukerto')
+@section('title', 'Panel Dashboard Admin - Desa Tutur')
 
 @section('content')
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -12,7 +12,7 @@
         <div class="relative z-10 max-w-2xl space-y-4">
             <span class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                 <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-                Sistem Pusat Data Desa Pakukerto
+                Sistem Pusat Data Desa Tutur
             </span>
             <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-none">Selamat Datang, Admin!</h1>
             <p class="text-slate-400 text-sm sm:text-base leading-relaxed font-medium opacity-90">

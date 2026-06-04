@@ -16,7 +16,7 @@
             </span>
             <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Manajemen Berita</h1>
             <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl opacity-90">
-                Kelola seluruh publikasi berita, pengumuman, dan agenda kegiatan Desa Pakukerto secara terpusat.
+                Kelola seluruh publikasi berita, pengumuman, dan agenda kegiatan Desa Tutur secara terpusat.
             </p>
         </div>
 

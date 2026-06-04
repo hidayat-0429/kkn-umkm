@@ -18,7 +18,7 @@
     </h1>
 
     <p class="text-slate-500 mt-2 font-medium text-sm">
-        Digitalisasi UMKM Desa Pakukerto
+        Digitalisasi UMKM Desa Tutur
     </p>
 
 </div>
@@ -42,7 +42,7 @@
             required
             autofocus
             class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200"
-            placeholder="admin@desapakukerto.go.id"
+            placeholder="admin@desatutur.go.id"
         >
         <x-input-error :messages="$errors->get('email')" class="mt-2" />
     </div>

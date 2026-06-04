@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Manajemen UMKM - Desa Pakukerto')
+@section('title', 'Manajemen UMKM - Desa Tutur')
 
 @section('content')
 
