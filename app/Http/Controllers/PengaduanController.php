@@ -14,15 +14,18 @@ class PengaduanController extends Controller
     }
 
     // Simpan Laporan dari Warga
+    // Simpan Laporan dari Warga
     public function store(Request $request)
     {
-        $request->validate([
+        // Tangkap data yang sudah lolos validasi saja
+        $validated = $request->validate([
             'nama' => 'required|string|max:255',
             'nomor_hp' => 'required|numeric',
             'isi_laporan' => 'required',
         ]);
 
-        Pengaduan::create($request->all());
+        // Simpan data yang tervalidasi (Otomatis menyaring & membuang _token)
+        Pengaduan::create($validated);
 
         return redirect()->back()->with('success', 'Laporan Anda berhasil dikirim! Tim desa akan segera menindaklanjuti.');
     }

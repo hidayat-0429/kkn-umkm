@@ -6,63 +6,93 @@
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="max-w-3xl mx-auto">
 
-        <div class="mb-6">
-            <a href="{{ route('admin.berita') }}" class="text-sm font-semibold text-slate-500 hover:text-green-600 transition flex items-center gap-2">
-                <span>←</span> Kembali ke Dashboard Berita
+        <div class="mb-8">
+            <a href="{{ route('admin.berita') }}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-600 transition-colors duration-200 group">
+                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali ke Manajemen Berita
             </a>
         </div>
 
-        <div class="bg-white rounded-[28px] shadow-xl border border-slate-100 p-6 sm:p-10">
-            <div class="mb-8 border-b border-slate-100 pb-5">
-                <h1 class="text-2xl font-bold text-slate-800">Perbarui Berita Desa</h1>
-                <p class="text-slate-400 text-sm mt-1">Lakukan perubahan informasi atau detail berita yang diperlukan.</p>
-            </div>
+        <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-10 overflow-hidden border border-slate-900">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
 
-            <form action="{{ route('admin.berita.update', $berita->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="space-y-4">
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                        Mode Koreksi Data Berita
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Perbarui Berita Desa</h1>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl opacity-90">
+                        Lakukan perubahan informasi, koreksi kesalahan teks, atau ganti foto sampul berita utama agar tetap aktual bagi para pembaca warga desa.
+                    </p>
+                </div>
+                <div class="self-start sm:self-center shrink-0 flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl backdrop-blur-sm shadow-inner">
+                    <span class="text-lg">📝</span>
+                    <span class="text-xs font-bold text-slate-300">ID: #{{ $berita->id }}</span>
+                </div>
+            </div>
+        </div>
+
+        @if ($errors->any())
+            <div class="bg-red-50 border border-red-200 text-red-700 p-5 rounded-2xl mb-8 shadow-sm">
+                <p class="font-bold mb-2 text-sm sm:text-base">Terdapat kesalahan pengisian form:</p>
+                <ul class="space-y-1 text-xs sm:text-sm list-disc list-inside opacity-90">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="bg-white rounded-[32px] shadow-sm border border-slate-100 p-6 sm:p-10">
+            <form action="{{ route('admin.berita.update', $berita->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6" novalidate>
                 @csrf
                 @method('PUT')
 
-                <div>
-                    <label for="judul" class="block text-sm font-semibold text-slate-700 mb-2">Judul Berita</label>
-                    <input 
-                        type="text" 
-                        name="judul" 
-                        id="judul" 
-                        value="{{ old('judul', $berita->judul) }}"
-                        class="w-full px-4 py-3 rounded-xl border @error('judul') border-rose-500 focus:ring-rose-500 @else border-slate-200 focus:ring-green-500 focus:border-green-500 @enderror text-slate-800 focus:outline-none focus:ring-2 transition text-sm"
-                    >
-                    @error('judul')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
-                    @enderror
-                </div>
+                <x-input 
+                    label="Judul Berita" 
+                    name="judul" 
+                    :value="old('judul', $berita->judul)" 
+                    required 
+                />
 
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">Gambar Berita</label>
+                <div class="space-y-3 w-full">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Gambar Berita <span class="text-slate-400 font-normal lowercase">(Kosongkan jika tidak diganti)</span>
+                    </label>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center p-4 bg-slate-50 rounded-2xl border border-slate-100 mb-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
                         <div>
-                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Gambar Saat Ini:</p>
+                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Gambar Saat Ini:</p>
                             @if($berita->gambar)
                                 <img src="{{ asset('storage/' . $berita->gambar) }}" class="w-full h-32 object-cover rounded-xl shadow-sm border border-slate-200">
                             @else
-                                <div class="w-full h-32 bg-slate-200 rounded-xl flex items-center justify-center text-3xl select-none">📭</div>
+                                <div class="w-full h-32 bg-slate-200 rounded-xl flex items-center justify-center text-3xl select-none opacity-50">📭</div>
                             @endif
                         </div>
 
                         <div>
-                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Preview Gambar Baru:</p>
-                            <div id="wrapper-preview" class="w-full h-32 bg-slate-200 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 overflow-hidden">
-                                <img id="output-image" class="hidden w-full h-full object-cover">
-                                <span id="placeholder-text" class="text-xs text-slate-400 text-center px-4">Pilih file di bawah untuk melihat preview</span>
+                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Preview Perubahan:</p>
+                            <div id="wrapper-preview" class="w-full h-32 bg-slate-100 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 overflow-hidden relative">
+                                <img id="output-image" class="hidden w-full h-full object-cover absolute inset-0 z-10">
+                                <span id="placeholder-text" class="text-[11px] font-medium text-slate-400 text-center px-4 z-0">
+                                    Pilih file baru untuk melihat preview
+                                </span>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-center w-full">
-                        <label for="gambar" class="flex flex-col items-center justify-center w-full h-20 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-slate-50 hover:border-green-400 transition">
-                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
-                                <p class="text-sm text-slate-600"><span class="font-semibold text-green-600">Klik untuk mengganti gambar</span> atau biarkan kosong jika tidak ingin diubah</p>
-                                <p class="text-xs text-slate-400 mt-1">Format: JPG, JPEG, PNG (Maks. 2MB)</p>
+                        <label for="gambar" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
+                            <div class="flex flex-col items-center justify-center">
+                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-700 transition-colors">
+                                    <span class="font-bold text-emerald-600">Klik untuk mengganti gambar</span> (Opsional)
+                                </p>
+                                <p class="text-[11px] font-bold text-slate-400 mt-1">Format: JPG, JPEG, PNG (Maks. 2MB)</p>
                             </div>
                             <input 
                                 type="file" 
@@ -76,35 +106,28 @@
                     </div>
 
                     @error('gambar')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
+                        <p class="text-xs text-rose-600 font-medium mt-1 flex items-center gap-1">
+                            ⚠️ {{ $message }}
+                        </p>
                     @enderror
                 </div>
 
-                <div>
-                    <label for="isi" class="block text-sm font-semibold text-slate-700 mb-2">Isi Konten Berita</label>
-                    <textarea 
-                        name="isi" 
-                        id="isi" 
-                        rows="12" 
-                        class="w-full px-4 py-3 rounded-xl border @error('isi') border-rose-500 focus:ring-rose-500 @else border-slate-200 focus:ring-green-500 focus:border-green-500 @enderror text-slate-800 focus:outline-none focus:ring-2 transition text-sm leading-relaxed"
-                    >{{ old('isi', $berita->isi) }}</textarea>
-                    @error('isi')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
-                    @enderror
-                </div>
+                <x-textarea 
+                    label="Isi Konten Berita" 
+                    name="isi" 
+                    rows="10" 
+                    required
+                >{{ old('isi', $berita->isi) }}</x-textarea>
 
-                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
-                    <a 
-                        href="{{ route('admin.berita') }}" 
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-5 py-3 rounded-xl transition text-sm"
-                    >
+                <div class="pt-6 border-t border-slate-100 flex justify-end items-center gap-3">
+                    <a href="{{ route('admin.berita') }}" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all duration-200 text-sm">
                         Batalkan
                     </a>
-                    <button 
-                        type="submit" 
-                        class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-amber-100 hover:shadow-none transition text-sm"
-                    >
-                        💾 Simpan Perubahan
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-600/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Simpan Perubahan
                     </button>
                 </div>
 
@@ -121,10 +144,13 @@
         reader.onload = function() {
             var output = document.getElementById('output-image');
             var placeholder = document.getElementById('placeholder-text');
+            var wrapper = document.getElementById('wrapper-preview');
             
             output.src = reader.result;
             output.classList.remove('hidden');
             placeholder.classList.add('hidden');
+            wrapper.classList.add('border-emerald-400');
+            wrapper.classList.remove('border-slate-300');
         }
         
         if(file) {

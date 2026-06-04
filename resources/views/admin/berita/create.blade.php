@@ -6,94 +6,112 @@
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="max-w-3xl mx-auto">
 
-        <div class="mb-6">
-            <a href="{{ route('admin.berita') }}" class="text-sm font-semibold text-slate-500 hover:text-green-600 transition flex items-center gap-2">
-                <span>←</span> Kembali ke Dashboard Berita
+        <div class="mb-8">
+            <a href="{{ route('admin.berita') }}" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-5 rounded-xl border border-slate-200 shadow-sm transition-all duration-200 group text-sm">
+                <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali ke Manajemen Berita
             </a>
         </div>
 
-        <div class="bg-white rounded-[28px] shadow-xl border border-slate-100 p-6 sm:p-10">
-            <div class="mb-8 border-b border-slate-100 pb-5">
-                <h1 class="text-2xl font-bold text-slate-800">Tulis Berita Desa Baru</h1>
-                <p class="text-slate-400 text-sm mt-1">Publikasikan informasi atau agenda kegiatan desa terbaru.</p>
-            </div>
+        <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-10 overflow-hidden border border-slate-900">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
 
-            <form action="{{ route('admin.berita.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <div class="relative z-10 space-y-4">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                    Form Administrasi Warta
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Tulis Berita Desa Baru</h1>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl opacity-90">
+                    Publikasikan informasi, pengumuman, atau agenda kegiatan desa terbaru untuk warga Desa Pakukerto. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
+                </p>
+            </div>
+        </div>
+
+        @if ($errors->any())
+            <div class="bg-red-50 border border-red-200 text-red-700 p-5 rounded-2xl mb-8 shadow-sm">
+                <p class="font-bold mb-2 text-sm sm:text-base">Terdapat kesalahan pengisian form:</p>
+                <ul class="space-y-1 text-xs sm:text-sm list-disc list-inside opacity-90">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="bg-white rounded-[32px] shadow-sm border border-slate-100 p-6 sm:p-10">
+            <form action="{{ route('admin.berita.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6" novalidate>
                 @csrf
 
-                <div>
-                    <label for="judul" class="block text-sm font-semibold text-slate-700 mb-2">Judul Berita</label>
-                    <input 
-                        type="text" 
-                        name="judul" 
-                        id="judul" 
-                        value="{{ old('judul') }}"
-                        placeholder="Contoh: Kerja Bakti Massal Menyambut HUT RI ke-81"
-                        class="w-full px-4 py-3 rounded-xl border @error('judul') border-rose-500 focus:ring-rose-500 @else border-slate-200 focus:ring-green-500 focus:border-green-500 @enderror text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 transition text-sm"
-                    >
-                    @error('judul')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
-                    @enderror
-                </div>
+                <x-input 
+                    label="Judul Berita" 
+                    name="judul" 
+                    :value="old('judul')" 
+                    placeholder="Contoh: Kerja Bakti Massal Menyambut HUT RI di Desa Pakukerto" 
+                    required 
+                />
 
-                <div>
-                    <label for="gambar" class="block text-sm font-semibold text-slate-700 mb-2">Foto / Gambar Pendukung</label>
-                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-xl hover:border-green-400 transition cursor-pointer relative bg-slate-50/50">
-                        <div class="space-y-1 text-center">
-                            <span class="text-3xl inline-block mb-2">📸</span>
-                            <div class="flex text-sm text-slate-600">
-                                <label for="gambar" class="relative cursor-pointer font-semibold text-green-600 hover:text-green-700 focus-within:outline-none">
-                                    <span>Pilih file gambar</span>
-                                    <input 
-                                        type="file" 
-                                        name="gambar" 
-                                        id="gambar" 
-                                        accept="image/*"
-                                        class="sr-only"
-                                        onchange="previewImage(event)"
-                                    >
-                                </label>
-                            </div>
-                            <p class="text-xs text-slate-400">Format JPG, JPEG, PNG (Maks. 2MB)</p>
+                <div class="space-y-3 w-full">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Foto / Gambar Pendukung <span class="text-red-600 ml-0.5">*</span>
+                    </label>
+                    
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex justify-center">
+                        <div id="wrapper-preview" class="w-full max-w-md h-48 bg-slate-100 rounded-xl flex items-center justify-center border-2 border-dashed border-slate-300 overflow-hidden relative">
+                            <img id="output-image" class="hidden w-full h-full object-cover absolute inset-0 z-10">
+                            <span id="placeholder-text" class="text-xs font-semibold text-slate-400 text-center px-6 z-0">
+                                Preview foto akan otomatis muncul di sini setelah file dipilih
+                            </span>
                         </div>
                     </div>
-                    
-                    <div id="wrapper-preview" class="hidden mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200 w-44">
-                        <img id="output-image" class="w-full h-28 object-cover rounded-lg shadow-sm">
-                        <p class="text-[11px] text-slate-400 text-center mt-1.5 truncate" id="nama-file"></p>
+
+                    <div class="flex items-center justify-center w-full">
+                        <label for="gambar" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
+                            <div class="flex flex-col items-center justify-center">
+                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-700 transition-colors">
+                                    <span class="font-bold text-emerald-600">Klik untuk mencari foto</span> dari perangkat Anda
+                                </p>
+                                <p class="text-[11px] font-bold text-slate-400 mt-1">Format: JPG, JPEG, PNG (Maks. 2MB)</p>
+                            </div>
+                            <input 
+                                type="file" 
+                                name="gambar" 
+                                id="gambar" 
+                                accept="image/*" 
+                                class="hidden" 
+                                required
+                                onchange="previewImage(event)"
+                            >
+                        </label>
                     </div>
 
                     @error('gambar')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
+                        <p class="text-xs text-rose-600 font-medium mt-1 flex items-center gap-1">
+                            ⚠️ {{ $message }}
+                        </p>
                     @enderror
                 </div>
 
-                <div>
-                    <label for="isi" class="block text-sm font-semibold text-slate-700 mb-2">Isi Konten Berita</label>
-                    <textarea 
-                        name="isi" 
-                        id="isi" 
-                        rows="10" 
-                        placeholder="Tuliskan detail berita atau kronologi kegiatan desa secara lengkap di sini..."
-                        class="w-full px-4 py-3 rounded-xl border @error('isi') border-rose-500 focus:ring-rose-500 @else border-slate-200 focus:ring-green-500 focus:border-green-500 @enderror text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 transition text-sm leading-relaxed"
-                    >{{ old('isi') }}</textarea>
-                    @error('isi')
-                        <p class="mt-1.5 text-xs text-rose-600 font-medium">⚠️ {{ $message }}</p>
-                    @enderror
-                </div>
+                <x-textarea 
+                    label="Isi Konten Berita" 
+                    name="isi" 
+                    rows="10" 
+                    placeholder="Tuliskan detail berita atau kronologi kegiatan desa secara lengkap di sini..." 
+                    required
+                >{{ old('isi') }}</x-textarea>
 
-                <div class="pt-4 border-t border-slate-100 flex justify-end gap-3">
-                    <a 
-                        href="{{ route('admin.berita') }}" 
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold px-5 py-3 rounded-xl transition text-sm"
-                    >
+                <div class="pt-6 border-t border-slate-100 flex justify-end items-center gap-3">
+                    <a href="{{ route('admin.berita') }}" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all duration-200 text-sm">
                         Batalkan
                     </a>
-                    <button 
-                        type="submit" 
-                        class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md shadow-green-100 hover:shadow-none transition text-sm"
-                    >
-                        🚀 Terbitkan Berita
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-600/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                        Terbitkan Berita
                     </button>
                 </div>
 
@@ -109,12 +127,13 @@
         
         reader.onload = function() {
             var output = document.getElementById('output-image');
+            var placeholder = document.getElementById('placeholder-text');
             var wrapper = document.getElementById('wrapper-preview');
-            var labelNama = document.getElementById('nama-file');
             
             output.src = reader.result;
-            labelNama.innerText = file.name;
-            wrapper.classList.remove('hidden');
+            output.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            wrapper.classList.add('border-emerald-400');
         }
         
         if(file) {

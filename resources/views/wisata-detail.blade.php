@@ -17,7 +17,8 @@
 
     <article class="max-w-5xl mx-auto bg-white rounded-[32px] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
         
-        <div class="relative w-full aspect-[21/9] sm:aspect-[16/7] md:aspect-[21/7] bg-slate-100 overflow-hidden">
+        {{-- BAGIAN FOTO/HERO BANNER --}}
+        <div class="relative w-full h-56 sm:h-72 lg:h-96 bg-slate-100 overflow-hidden">
             <img 
                 src="{{ $wisata->foto ? asset('storage/' . $wisata->foto) : asset('images/no-image.png') }}" 
                 alt="{{ $wisata->nama_wisata }}"
@@ -30,9 +31,11 @@
             </span>
         </div>
 
+        {{-- BAGIAN KONTEN UTAMA & SIDEBAR INFO --}}
         <div class="p-6 sm:p-10 lg:p-12">
             <div class="flex flex-col lg:flex-row gap-10">
                 
+                {{-- Kolom Kiri: Judul dan Deskripsi --}}
                 <div class="flex-1 space-y-6">
                     <div class="space-y-2">
                         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
@@ -46,6 +49,7 @@
                     </div>
                 </div>
 
+                {{-- Kolom Kanan: Kotak Informasi Spot --}}
                 <div class="w-full lg:w-80 shrink-0 space-y-6">
                     
                     <div class="bg-slate-50 border border-slate-100 p-6 rounded-2xl space-y-4">
@@ -70,14 +74,17 @@
                         <div class="flex items-start gap-3">
                             <div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold text-slate-500">Status Destinasi</h4>
-                                <p class="text-sm font-semibold text-emerald-700 flex items-center gap-1.5 mt-0.5">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    Aktif Terbuka
+                                <h4 class="text-xs font-bold text-slate-500">Harga Tiket</h4>
+                                <p class="text-sm font-semibold text-slate-800 mt-0.5">
+                                    @if($wisata->harga && $wisata->harga > 0)
+                                        Rp {{ number_format($wisata->harga, 0, ',', '.') }}
+                                    @else
+                                        Gratis / Terbuka
+                                    @endif
                                 </p>
                             </div>
                         </div>
@@ -91,13 +98,38 @@
                             </div>
                             <div>
                                 <h4 class="text-xs font-bold text-slate-500">Lokasi</h4>
-                                <p class="text-sm font-semibold text-slate-800 mt-0.5">
-                                    Wilayah Desa Pakukerto
+                                <div class="mt-0.5">
+                                    @if(Str::startsWith($wisata->lokasi, ['http://', 'https://']))
+                                        <a href="{{ $wisata->lokasi }}" target="_blank" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">
+                                            Buka Google Maps →
+                                        </a>
+                                    @else
+                                        <p class="text-sm font-semibold text-slate-800">
+                                            {{ $wisata->lokasi ?? 'Wilayah Desa Pakukerto' }}
+                                        </p>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-500">Status Destinasi</h4>
+                                <p class="text-sm font-semibold text-emerald-700 flex items-center gap-1.5 mt-0.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    Aktif Terbuka
                                 </p>
                             </div>
                         </div>
+
                     </div>
 
+                    {{-- Tips Berkunjung --}}
                     <div class="border border-dashed border-slate-200 p-6 rounded-2xl">
                         <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                             💡 Tips Berkunjung:

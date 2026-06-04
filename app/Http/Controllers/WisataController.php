@@ -75,6 +75,8 @@ class WisataController extends Controller
             'kategori'    => 'required|string',
             'deskripsi'   => 'required|string',
             'jam_buka'    => 'nullable|string|max:100',
+            'harga'       => 'required|numeric', // <-- Tambahan kolom Harga
+            'lokasi'      => 'required|string',  // <-- Tambahan kolom Lokasi
             'foto'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Maksimal 2MB
         ]);
 
@@ -107,6 +109,8 @@ class WisataController extends Controller
             'kategori'    => 'required|string',
             'deskripsi'   => 'required|string',
             'jam_buka'    => 'nullable|string|max:100',
+            'harga'       => 'required|numeric', // <-- Tambahan kolom Harga
+            'lokasi'      => 'required|string',  // <-- Tambahan kolom Lokasi
             'foto'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 

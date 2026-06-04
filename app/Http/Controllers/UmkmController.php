@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Umkm;
+use App\Models\Wisata;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,10 +14,15 @@ class UmkmController extends Controller
      */
     public function home()
     {
-        // Mengambil 3 UMKM terbaru untuk etalase halaman depan
-        $umkms = Umkm::latest()->take(3)->get();
+        // 2. Ambil data UMKM dan hitung totalnya untuk counter di hero banner
+        $umkms = Umkm::latest()->get();
+        $total_umkm = Umkm::count(); 
+        
+        // 3. Ambil data Wisata agar tidak error undefined lagi
+        $wisatas = Wisata::latest()->get(); 
 
-        return view('welcome', compact('umkms'));
+        // 4. Lempar semua variabel ke halaman welcome
+        return view('welcome', compact('umkms', 'wisatas', 'total_umkm'));
     }
 
     /**
