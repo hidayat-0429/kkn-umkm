@@ -31,7 +31,7 @@
         {{ $attributes->merge(['class' => 
             'w-full px-4 py-3 rounded-xl ' .
             'border-2 border-slate-200 ' .
-            'focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 ' .
+            'focus:border-emerald-800 focus:ring-4 focus:ring-emerald-800/10 ' .
             'transition-all duration-200 ' .
             'placeholder-slate-400 text-slate-700 ' .
             'shadow-sm focus:shadow-md ' .
@@ -49,3 +49,7 @@
         </p>
     @enderror
 </div>
+
+
+
+

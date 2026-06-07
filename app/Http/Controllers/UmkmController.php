@@ -10,22 +10,6 @@ use Illuminate\Support\Facades\Storage;
 class UmkmController extends Controller
 {
     /**
-     * Halaman Utama (Landing Page)
-     */
-    public function home()
-    {
-        // 2. Ambil data UMKM dan hitung totalnya untuk counter di hero banner
-        $umkms = Umkm::latest()->get();
-        $total_umkm = Umkm::count(); 
-        
-        // 3. Ambil data Wisata agar tidak error undefined lagi
-        $wisatas = Wisata::latest()->get(); 
-
-        // 4. Lempar semua variabel ke halaman welcome
-        return view('welcome', compact('umkms', 'wisatas', 'total_umkm'));
-    }
-
-    /**
      * Katalog UMKM Publik (Dilengkapi Pencarian & Pagination)
      */
     public function index(Request $request)
@@ -42,10 +26,15 @@ class UmkmController extends Controller
             });
         }
 
+        // Fitur Filter Kategori
+        if ($request->filled('kategori')) {
+            $query->where('kategori', 'like', '%' . $request->kategori . '%');
+        }
+
         // Pakai paginate (9 item per halaman) + menjaga keyword pencarian tidak hilang di halaman berikutnya
         $umkms = $query->latest()->paginate(9)->withQueryString();
 
-        return view('umkm', compact('umkms'));
+        return view('umkm.index', compact('umkms'));
     }
 
     /**
@@ -55,7 +44,7 @@ class UmkmController extends Controller
     {
         $umkm = Umkm::findOrFail($id);
 
-        return view('detail', compact('umkm'));
+        return view('umkm.show', compact('umkm'));
     }
 
     /**
@@ -63,7 +52,7 @@ class UmkmController extends Controller
      */
     public function create()
     {
-        return view('admin.create');
+        return view('admin.umkm.create');
     }
 
     /**
@@ -78,12 +67,22 @@ class UmkmController extends Controller
             'deskripsi' => 'required',
             'alamat'    => 'required',
             'whatsapp'  => 'required|numeric',
-            'foto'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+            'foto'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'sosmed_link' => 'nullable|url|max:255', // <-- Baru: Link Sosmed/Marketplace
         ]);
 
         $foto = null;
         if ($request->hasFile('foto')) {
-            $foto = $request->file('foto')->store('umkm', 'public');
+                        $file = $request->file('foto');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $folder = 'umkm';
+            $path = storage_path('app/public/' . $folder);
+            if (!file_exists($path)) {
+                mkdir($path, 0755, true);
+            }
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
+            $foto = $folder . '/' . $filename;
         }
 
         Umkm::create([
@@ -94,6 +93,7 @@ class UmkmController extends Controller
             'alamat'    => $request->alamat,
             'whatsapp'  => $request->whatsapp,
             'foto'      => $foto,
+            'sosmed_link' => $request->sosmed_link,
         ]);
 
         return redirect()->route('admin.umkm')
@@ -107,7 +107,7 @@ class UmkmController extends Controller
     {
         $umkm = Umkm::findOrFail($id);
 
-        return view('admin.edit', compact('umkm'));
+        return view('admin.umkm.edit', compact('umkm'));
     }
 
     /**
@@ -122,7 +122,8 @@ class UmkmController extends Controller
             'deskripsi' => 'required',
             'alamat'    => 'required',
             'whatsapp'  => 'required|numeric',
-            'foto'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+            'foto'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'sosmed_link' => 'nullable|url|max:255', // <-- Baru: Link Sosmed/Marketplace
         ]);
 
         $umkm = Umkm::findOrFail($id);
@@ -133,7 +134,16 @@ class UmkmController extends Controller
             if ($umkm->foto && Storage::disk('public')->exists($umkm->foto)) {
                 Storage::disk('public')->delete($umkm->foto);
             }
-            $foto = $request->file('foto')->store('umkm', 'public');
+                        $file = $request->file('foto');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $folder = 'umkm';
+            $path = storage_path('app/public/' . $folder);
+            if (!file_exists($path)) {
+                mkdir($path, 0755, true);
+            }
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
+            $foto = $folder . '/' . $filename;
         }
 
         $umkm->update([
@@ -144,6 +154,7 @@ class UmkmController extends Controller
             'alamat'    => $request->alamat,
             'whatsapp'  => $request->whatsapp,
             'foto'      => $foto,
+            'sosmed_link' => $request->sosmed_link,
         ]);
 
         return redirect()->route('admin.umkm')
@@ -175,6 +186,8 @@ class UmkmController extends Controller
         // Kita batasi 10 data per halaman di dashboard admin supaya rapi
         $umkms = Umkm::latest()->paginate(10);
 
-        return view('admin.index', compact('umkms'));
+        return view('admin.umkm.index', compact('umkms'));
     }
 }
+
+

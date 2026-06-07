@@ -21,5 +21,6 @@ class Umkm extends Model
         'alamat',
         'whatsapp',
         'foto',
+        'sosmed_link',
     ];
 }

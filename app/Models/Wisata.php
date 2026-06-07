@@ -12,12 +12,13 @@ class Wisata extends Model
     protected $table = 'wisatas';
     
     protected $fillable = [
-    'nama_wisata', 
-    'kategori', 
-    'deskripsi', 
-    'jam_buka', 
-    'harga', 
-    'lokasi', 
-    'foto'
-];
+        'nama_wisata', 
+        'kategori', 
+        'deskripsi', 
+        'jam_buka', 
+        'harga', 
+        'lokasi', 
+        'foto',
+        'video_url'
+    ];
 }

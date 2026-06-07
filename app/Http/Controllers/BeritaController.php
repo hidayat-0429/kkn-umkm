@@ -68,21 +68,29 @@ class BeritaController extends Controller
         $request->validate([
             'judul'  => 'required|string|max:255',
             'isi'    => 'required',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
 
-        $gambarPath = null;
+        $fotoPath = null;
 
-        if ($request->hasFile('gambar')) {
+        if ($request->hasFile('foto')) {
             // Diseragamkan menggunakan Storage (Disimpan di folder storage/app/public/berita)
-            $gambarPath = $request->file('gambar')->store('berita', 'public');
+                        $file = $request->file('foto');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $path = storage_path('app/public/berita');
+            if (!file_exists($path)) {
+                mkdir($path, 0755, true);
+            }
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
+            $fotoPath = 'berita/' . $filename;
         }
 
         Berita::create([
             'judul'  => $request->judul,
             'slug'   => Str::slug($request->judul) . '-' . time(), // Ditambah timestamp unik di ujung slug untuk hindari duplikat URL
             'isi'    => $request->isi,
-            'gambar' => $gambarPath
+            'foto' => $fotoPath
         ]);
 
         return redirect()->route('admin.berita')
@@ -107,7 +115,7 @@ class BeritaController extends Controller
         $request->validate([
             'judul'  => 'required|string|max:255',
             'isi'    => 'required',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
 
         $berita = Berita::findOrFail($id);
@@ -118,13 +126,21 @@ class BeritaController extends Controller
             'isi'   => $request->isi,
         ];
 
-        if ($request->hasFile('gambar')) {
-            // SOLUSI BUG: Hapus file gambar lama dari server jika admin upload gambar baru
-            if ($berita->gambar && Storage::disk('public')->exists($berita->gambar)) {
-                Storage::disk('public')->delete($berita->gambar);
+        if ($request->hasFile('foto')) {
+            // SOLUSI BUG: Hapus file foto lama dari server jika admin upload foto baru
+            if ($berita->foto && Storage::disk('public')->exists($berita->foto)) {
+                Storage::disk('public')->delete($berita->foto);
             }
 
-            $data['gambar'] = $request->file('gambar')->store('berita', 'public');
+                        $file = $request->file('foto');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $path = storage_path('app/public/berita');
+            if (!file_exists($path)) {
+                mkdir($path, 0755, true);
+            }
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
+            $data['foto'] = 'berita/' . $filename;
         }
 
         $berita->update($data);
@@ -140,9 +156,9 @@ class BeritaController extends Controller
     {
         $berita = Berita::findOrFail($id);
 
-        // Hapus fisik file gambar dari storage sebelum datanya dihapus dari database
-        if ($berita->gambar && Storage::disk('public')->exists($berita->gambar)) {
-            Storage::disk('public')->delete($berita->gambar);
+        // Hapus fisik file foto dari storage sebelum datanya dihapus dari database
+        if ($berita->foto && Storage::disk('public')->exists($berita->foto)) {
+            Storage::disk('public')->delete($berita->foto);
         }
 
         $berita->delete();
@@ -151,3 +167,5 @@ class BeritaController extends Controller
             ->with('success', 'Berita berhasil dihapus secara permanen!');
     }
 }
+
+

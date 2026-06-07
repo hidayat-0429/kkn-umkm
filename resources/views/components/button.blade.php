@@ -11,7 +11,7 @@
 @php
   // Variant styles
   $variantClasses = match($variant) {
-    'primary' => 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 hover:shadow-lg hover:shadow-emerald-600/30',
+    'primary' => 'bg-emerald-800 hover:bg-emerald-800 text-white shadow-md shadow-emerald-800/20 hover:shadow-lg hover:shadow-emerald-800/30',
     'secondary' => 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200',
     'danger' => 'bg-red-600 hover:bg-red-700 text-white shadow-md shadow-red-600/20',
     'ghost' => 'bg-transparent hover:bg-slate-100 text-slate-600 border border-slate-200',
@@ -66,3 +66,7 @@
     {{ $slot }}
   </button>
 @endif
+
+
+
+

@@ -8,15 +8,15 @@
     'success' => 'bg-emerald-50 border-emerald-200 text-emerald-800',
     'error' => 'bg-red-50 border-red-200 text-red-800',
     'warning' => 'bg-amber-50 border-amber-200 text-amber-800',
-    'info' => 'bg-blue-50 border-blue-200 text-blue-800',
+    'info' => 'bg-amber-50 border-amber-200 text-amber-800',
     default => 'bg-slate-50 border-slate-200 text-slate-800',
   };
 
   $iconClasses = match($type) {
-    'success' => 'w-5 h-5 text-emerald-600',
+    'success' => 'w-5 h-5 text-emerald-800',
     'error' => 'w-5 h-5 text-red-600',
     'warning' => 'w-5 h-5 text-amber-600',
-    'info' => 'w-5 h-5 text-blue-600',
+    'info' => 'w-5 h-5 text-amber-600',
     default => 'w-5 h-5 text-slate-600',
   };
 @endphp
@@ -46,3 +46,8 @@
     </button>
   @endif
 </div>
+
+
+
+
+

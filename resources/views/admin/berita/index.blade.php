@@ -7,10 +7,10 @@
 
     <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-8 overflow-hidden border border-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-800/10 rounded-full blur-[80px]"></div>
 
         <div class="relative z-10 space-y-4">
-            <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 border border-emerald-800/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                 <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 Pusat Informasi Desa
             </span>
@@ -21,7 +21,7 @@
         </div>
 
         <div class="relative z-10 shrink-0 self-start md:self-center">
-            <a href="{{ route('admin.berita.create') }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-900/20 hover:shadow-emerald-900/40 hover:-translate-y-0.5 transition-all duration-200 text-sm border border-emerald-500/50">
+            <a href="{{ route('admin.berita.create') }}" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-900/20 hover:shadow-emerald-900/40 hover:-translate-y-0.5 transition-all duration-200 text-sm border border-emerald-800/50">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -58,9 +58,9 @@
                             
                             <td class="p-6">
                                 <div class="w-20 h-16 rounded-xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100">
-                                    @if($b->gambar)
+                                    @if($b->foto)
                                         <img 
-                                            src="{{ asset('storage/' . $b->gambar) }}" 
+                                            src="{{ asset('storage/' . $b->foto) }}" 
                                             alt="Thumbnail" 
                                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                         >
@@ -148,3 +148,5 @@
 
 </div>
 @endsection
+
+

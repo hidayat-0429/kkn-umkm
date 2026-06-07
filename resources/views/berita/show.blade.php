@@ -18,14 +18,14 @@
     {{-- Glow Effects --}}
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.1),transparent_50%)]"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(20,184,166,0.06),transparent_50%)]"></div>
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/30 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-800/30 to-transparent"></div>
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
         
         {{-- TOMBOL KEMBALI --}}
         <div class="mb-8 afu d1">
             <a href="{{ route('berita') }}" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-emerald-400 transition-colors group">
-                <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg group-hover:border-emerald-500/30 group-hover:bg-emerald-500/10 transition-all">
+                <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg group-hover:border-emerald-800/30 group-hover:bg-emerald-800/10 transition-all">
                     <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
@@ -36,7 +36,7 @@
 
         {{-- METADATA --}}
         <div class="flex flex-wrap items-center gap-3.5 mb-5 afu d2">
-            <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider border border-emerald-500/20">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 text-emerald-400 px-3 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider border border-emerald-800/20">
                 <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 Berita Desa
             </span>
@@ -69,10 +69,10 @@
         
         <article class="bg-white rounded-[32px] overflow-hidden shadow-2xl shadow-slate-200/50 border border-slate-100">
             {{-- FOTO UTAMA --}}
-            @if($berita->gambar || $berita->foto)
+            @if($berita->foto || $berita->foto)
             <div class="w-full h-[250px] sm:h-[400px] md:h-[500px] bg-slate-50 overflow-hidden relative group">
                 <img
-                    src="{{ asset('storage/' . ($berita->gambar ?? $berita->foto)) }}"
+                    src="{{ asset('storage/' . ($berita->foto ?? $berita->foto)) }}"
                     alt="{{ $berita->judul }}"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 >
@@ -93,7 +93,7 @@
                     {{-- Penulis --}}
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 bg-emerald-50 rounded-2xl flex items-center justify-center border border-emerald-100">
-                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                             </svg>
                         </div>
@@ -119,7 +119,7 @@
 
         {{-- TOMBOL NAV BAWAH --}}
         <div class="mt-8 text-center">
-            <a href="{{ route('berita') }}" class="inline-flex items-center justify-center bg-white border border-slate-200 text-slate-500 hover:text-emerald-600 hover:border-emerald-200 font-bold px-8 py-3.5 rounded-2xl text-sm shadow-sm hover:shadow-md transition-all duration-300">
+            <a href="{{ route('berita') }}" class="inline-flex items-center justify-center bg-white border border-slate-200 text-slate-500 hover:text-emerald-800 hover:border-emerald-200 font-bold px-8 py-3.5 rounded-2xl text-sm shadow-sm hover:shadow-md transition-all duration-300">
                 ← Kembali ke Daftar Berita
             </a>
         </div>
@@ -128,3 +128,8 @@
 </section>
 
 @endsection
+
+
+
+
+

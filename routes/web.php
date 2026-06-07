@@ -1,11 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UmkmController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\WisataController; // <-- BARU: Import Controller Wisata
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\AparaturController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,18 +17,33 @@ use App\Http\Controllers\WisataController; // <-- BARU: Import Controller Wisata
 */
 
 // Halaman Utama & Statis Desa
-Route::get('/', [UmkmController::class, 'home'])->name('home');
-Route::view('/profil-desa', 'profil-desa')->name('profil');
-Route::view('/struktur-organisasi', 'struktur-organisasi')->name('struktur');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/profil-desa', function () {
+    $settings = \Illuminate\Support\Facades\Cache::remember('settings_all', 60*24, function () {
+        return \App\Models\Setting::pluck('value', 'key');
+    });
+    return view('profil-desa', compact('settings'));
+})->name('profil');
+
+Route::get('/struktur-organisasi', function () {
+    $aparaturs = \Illuminate\Support\Facades\Cache::remember('aparaturs_all', 60*24, function () {
+        return \App\Models\Aparatur::all();
+    });
+    $kades = $aparaturs->where('level', 1)->first();
+    $level2 = $aparaturs->where('level', 2);
+    $level3 = $aparaturs->where('level', 3);
+    return view('struktur-organisasi', compact('kades', 'level2', 'level3'));
+})->name('struktur');
+
 Route::view('/tentang', 'tentang')->name('tentang');
 
 // Katalog UMKM Publik
 Route::get('/umkm', [UmkmController::class, 'index'])->name('umkm');
-Route::get('/umkm/{id}', [UmkmController::class, 'show'])->name('umkm.detail');
+Route::get('/umkm/{id}', [UmkmController::class, 'show'])->name('umkm.show');
 
 // Destinasi Wisata Publik (BARU)
 Route::get('/wisata', [WisataController::class, 'index'])->name('wisata');
-Route::get('/wisata/{id}', [WisataController::class, 'detail'])->name('wisata.detail');
+Route::get('/wisata/{id}', [WisataController::class, 'show'])->name('wisata.show');
 
 // Berita Desa Publik
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita');
@@ -87,6 +105,18 @@ Route::middleware(['auth'])->group(function () {
         // CRUD Pengaduan (Disederhanakan)
         Route::get('/pengaduan', [PengaduanController::class, 'adminIndex'])->name('pengaduan.index');
         Route::patch('/pengaduan/{id}/{status}', [PengaduanController::class, 'updateStatus'])->name('pengaduan.status');
+
+        // Pengaturan Website / Profil Desa
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+        Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+
+        // CRUD Aparatur
+        Route::get('/aparatur', [AparaturController::class, 'index'])->name('aparatur');
+        Route::get('/aparatur/create', [AparaturController::class, 'create'])->name('aparatur.create');
+        Route::post('/aparatur', [AparaturController::class, 'store'])->name('aparatur.store');
+        Route::get('/aparatur/{id}/edit', [AparaturController::class, 'edit'])->name('aparatur.edit');
+        Route::put('/aparatur/{id}', [AparaturController::class, 'update'])->name('aparatur.update');
+        Route::delete('/aparatur/{id}', [AparaturController::class, 'destroy'])->name('aparatur.destroy');
     });
 });
 

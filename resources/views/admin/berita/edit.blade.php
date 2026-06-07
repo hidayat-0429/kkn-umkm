@@ -7,7 +7,7 @@
     <div class="max-w-3xl mx-auto">
 
         <div class="mb-8">
-            <a href="{{ route('admin.berita') }}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-600 transition-colors duration-200 group">
+            <a href="{{ route('admin.berita') }}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-emerald-800 transition-colors duration-200 group">
                 <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
@@ -17,11 +17,11 @@
 
         <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-10 overflow-hidden border border-slate-900">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
-            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-800/10 rounded-full blur-[80px]"></div>
 
             <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div class="space-y-4">
-                    <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 border border-emerald-800/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                         <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                         Mode Koreksi Data Berita
                     </span>
@@ -62,14 +62,14 @@
 
                 <div class="space-y-3 w-full">
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Gambar Berita <span class="text-slate-400 font-normal lowercase">(Kosongkan jika tidak diganti)</span>
+                        foto Berita <span class="text-slate-400 font-normal lowercase">(Kosongkan jika tidak diganti)</span>
                     </label>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center p-4 bg-slate-50 rounded-2xl border border-slate-100">
                         <div>
-                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Gambar Saat Ini:</p>
-                            @if($berita->gambar)
-                                <img src="{{ asset('storage/' . $berita->gambar) }}" class="w-full h-32 object-cover rounded-xl shadow-sm border border-slate-200">
+                            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">foto Saat Ini:</p>
+                            @if($berita->foto)
+                                <img src="{{ asset('storage/' . $berita->foto) }}" class="w-full h-32 object-cover rounded-xl shadow-sm border border-slate-200">
                             @else
                                 <div class="w-full h-32 bg-slate-200 rounded-xl flex items-center justify-center text-3xl select-none opacity-50">📭</div>
                             @endif
@@ -87,17 +87,17 @@
                     </div>
 
                     <div class="flex items-center justify-center w-full">
-                        <label for="gambar" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
+                        <label for="foto" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
                             <div class="flex flex-col items-center justify-center">
-                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-700 transition-colors">
-                                    <span class="font-bold text-emerald-600">Klik untuk mengganti gambar</span> (Opsional)
+                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-800 transition-colors">
+                                    <span class="font-bold text-emerald-800">Klik untuk mengganti foto</span> (Opsional)
                                 </p>
                                 <p class="text-[11px] font-bold text-slate-400 mt-1">Format: JPG, JPEG, PNG (Maks. 2MB)</p>
                             </div>
                             <input 
                                 type="file" 
-                                name="gambar" 
-                                id="gambar" 
+                                name="foto" 
+                                id="foto" 
                                 accept="image/*" 
                                 class="hidden" 
                                 onchange="previewImage(event)"
@@ -105,7 +105,7 @@
                         </label>
                     </div>
 
-                    @error('gambar')
+                    @error('foto')
                         <p class="text-xs text-rose-600 font-medium mt-1 flex items-center gap-1">
                             ⚠️ {{ $message }}
                         </p>
@@ -123,7 +123,7 @@
                     <a href="{{ route('admin.berita') }}" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all duration-200 text-sm">
                         Batalkan
                     </a>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-600/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-800 text-white font-bold shadow-md shadow-emerald-800/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>
@@ -159,3 +159,5 @@
     }
 </script>
 @endsection
+
+

@@ -11,9 +11,6 @@
     }
     .afu { opacity:0; animation:fadeInUp .75s cubic-bezier(.16,1,.3,1) forwards; }
     .d1{animation-delay:80ms} .d2{animation-delay:200ms} .d3{animation-delay:340ms}
-    .reveal-up { opacity:0; transform:translateY(36px); transition:all .65s cubic-bezier(.16,1,.3,1); }
-    .reveal-up.is-visible { opacity:1; transform:translateY(0); }
-    .s1{transition-delay:60ms} .s2{transition-delay:140ms} .s3{transition-delay:220ms} .s4{transition-delay:300ms}
     .card-wisata { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
     .card-wisata:hover { transform:translateY(-6px); box-shadow:0 24px 48px rgba(0,0,0,0.1); }
     .search-input { transition:all .25s ease; }
@@ -25,40 +22,24 @@
 <section class="relative bg-slate-950 pt-16 pb-32 lg:pt-20 lg:pb-40 overflow-hidden">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(16,185,129,0.12),transparent_55%)]"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_75%,rgba(20,184,166,0.07),transparent_50%)]"></div>
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-800/40 to-transparent"></div>
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-5">
         <div class="afu d1">
-            <span class="inline-flex items-center gap-2 border border-emerald-500/25 bg-emerald-500/8 text-emerald-400 px-4 py-1.5 rounded-full text-[11px] font-black tracking-widest uppercase">
+            <span class="inline-flex items-center gap-2 border border-emerald-800/25 bg-emerald-800/8 text-emerald-400 px-4 py-1.5 rounded-full text-[11px] font-black tracking-widest uppercase">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 Pesona Wisata Alam Kec. Tutur
             </span>
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12] afu d2">
             Jelajahi Ragam
-            <span class="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent"> Destinasi Wisata</span>
+            <span class="bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent"> Destinasi Wisata</span>
         </h1>
         <p class="text-slate-400 text-base max-w-xl mx-auto leading-relaxed font-medium afu d3">
             Dari hamparan kebun apel, Kampung Susu edukatif, hingga panorama pegunungan Tengger yang memukau. Temukan pengalaman tak terlupakan di Tutur.
         </p>
 
-        {{-- HIGHLIGHTS --}}
-        <div class="flex flex-wrap justify-center gap-4 pt-4 afu d3">
-            @php
-            $highlights = [
-                ['emoji'=>'🍎','label'=>'Agrowisata Apel'],
-                ['emoji'=>'🐄','label'=>'Kampung Susu'],
-                ['emoji'=>'🌄','label'=>'Panorama Tengger'],
-                ['emoji'=>'☕','label'=>'Cafe Alam'],
-            ];
-            @endphp
-            @foreach($highlights as $h)
-            <div class="flex items-center gap-2 bg-white/6 border border-white/10 backdrop-blur-sm rounded-full px-4 py-2">
-                <span class="text-base">{{ $h['emoji'] }}</span>
-                <span class="text-xs font-bold text-white/80">{{ $h['label'] }}</span>
-            </div>
-            @endforeach
-        </div>
+
     </div>
 </section>
 
@@ -91,7 +72,7 @@
                         ✕ Reset
                     </a>
                     @endif
-                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl text-sm font-black tracking-wide transition-all duration-200 active:scale-[0.98] shadow-md shadow-emerald-600/15 cursor-pointer whitespace-nowrap">
+                    <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 text-white px-8 py-3.5 rounded-xl text-sm font-black tracking-wide transition-all duration-200 active:scale-[0.98] shadow-md shadow-emerald-800/15 cursor-pointer whitespace-nowrap">
                         Cari Wisata
                     </button>
                 </div>
@@ -105,12 +86,12 @@
             $cats = ['Agrowisata','Edukasi','Alam','Kuliner','Petualangan'];
             $currentCat = request('kategori');
             @endphp
-            <a href="{{ route('wisata') }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 {{ !$currentCat ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-50 text-slate-500 border border-slate-200 hover:border-emerald-300 hover:text-emerald-600' }}">
+            <a href="{{ route('wisata') }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 {{ !$currentCat ? 'bg-emerald-800 text-white shadow-sm' : 'bg-slate-50 text-slate-500 border border-slate-200 hover:border-emerald-300 hover:text-emerald-800' }}">
                 Semua
             </a>
             @foreach($cats as $cat)
             <a href="{{ route('wisata', ['kategori'=>$cat, 'search'=>request('search')]) }}"
-               class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 {{ $currentCat == $cat ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-50 text-slate-500 border border-slate-200 hover:border-emerald-300 hover:text-emerald-600' }}">
+               class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 {{ $currentCat == $cat ? 'bg-emerald-800 text-white shadow-sm' : 'bg-slate-50 text-slate-500 border border-slate-200 hover:border-emerald-300 hover:text-emerald-800' }}">
                 {{ $cat }}
             </a>
             @endforeach
@@ -120,10 +101,10 @@
 
 {{-- ===== WISATA GRID ===== --}}
 <section class="container mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 gsap-stagger">
 
         @forelse($wisatas as $wisata)
-        <div class="card-wisata reveal-up s{{ ($loop->index % 4) + 1 }} group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full">
+        <div class="gsap-item card-wisata group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full" style="opacity:0; transform:translateY(40px)">
 
             {{-- Image --}}
             <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
@@ -145,7 +126,7 @@
                     </span>
                     @endif
                     <span class="price-badge ml-auto text-[9px] font-black px-2.5 py-1 rounded-lg shadow-sm
-                        {{ ($wisata->harga ?? 0) > 0 ? 'bg-amber-500 text-white' : 'bg-emerald-500 text-white' }}">
+                        {{ ($wisata->harga ?? 0) > 0 ? 'bg-amber-500 text-white' : 'bg-emerald-800 text-white' }}">
                         @if(($wisata->harga ?? 0) > 0)
                             Rp {{ number_format($wisata->harga, 0, ',', '.') }}
                         @else
@@ -156,8 +137,8 @@
 
                 {{-- Quick view on hover --}}
                 <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out">
-                    <a href="{{ route('wisata.detail', $wisata->id) }}"
-                       class="block w-full bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-black text-center py-2.5 rounded-xl hover:bg-emerald-500 hover:text-white transition-all duration-300">
+                    <a href="{{ route('wisata.show', $wisata->id) }}"
+                       class="block w-full bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-black text-center py-2.5 rounded-xl hover:bg-emerald-800 hover:text-white transition-all duration-300">
                         Lihat Detail Lengkap
                     </a>
                 </div>
@@ -166,7 +147,7 @@
             {{-- Content --}}
             <div class="p-5 flex flex-col flex-1 gap-4">
                 <div class="flex-1 space-y-1.5">
-                    <h3 class="text-base font-black text-slate-900 line-clamp-1 group-hover:text-emerald-600 transition-colors duration-300 tracking-tight">
+                    <h3 class="text-base font-black text-slate-900 line-clamp-1 group-hover:text-emerald-800 transition-colors duration-300 tracking-tight">
                         {{ $wisata->nama_wisata }}
                     </h3>
                     <p class="text-slate-500 text-xs line-clamp-2 leading-relaxed font-medium">
@@ -178,7 +159,7 @@
                 <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
                     @if($wisata->jam_buka)
                     <span class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <svg class="w-3.5 h-3.5 text-emerald-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         {{ $wisata->jam_buka }}
                     </span>
                     @endif
@@ -186,8 +167,8 @@
 
                 {{-- Action --}}
                 <div class="pt-3 border-t border-slate-100">
-                    <a href="{{ route('wisata.detail', $wisata->id) }}"
-                       class="block w-full text-center text-xs font-black text-emerald-600 bg-emerald-50/80 hover:bg-emerald-600 hover:text-white py-2.5 rounded-xl transition-all duration-300">
+                    <a href="{{ route('wisata.show', $wisata->id) }}"
+                       class="block w-full text-center text-xs font-black text-emerald-800 bg-emerald-50/80 hover:bg-emerald-800 hover:text-white py-2.5 rounded-xl transition-all duration-300">
                         Detail & Rute →
                     </a>
                 </div>
@@ -197,7 +178,7 @@
 
         @empty
         {{-- Empty State --}}
-        <div class="col-span-full text-center py-24 bg-slate-50/60 rounded-3xl border border-dashed border-slate-200 px-6 reveal-up">
+        <div class="col-span-full text-center py-24 bg-slate-50/60 rounded-3xl border border-dashed border-slate-200 px-6 gsap-up">
             <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-sm border border-slate-100">
                 <svg class="w-9 h-9 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2a2.5 2.5 0 002.5-2.5V8a2 2 0 00-2-2h-.5A2.5 2.5 0 0113 3.5V2"/>
@@ -224,7 +205,7 @@
 
 {{-- ===== PAGINATION ===== --}}
 @if($wisatas->hasPages())
-<section class="container mx-auto px-4 sm:px-6 lg:px-8 pb-24 flex justify-center reveal-up">
+<section class="container mx-auto px-4 sm:px-6 lg:px-8 pb-24 flex justify-center gsap-up">
     <div class="bg-white py-2 px-4 rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
         {{ $wisatas->appends(request()->query())->links() }}
     </div>
@@ -233,12 +214,12 @@
 
 {{-- ===== TIPS WISATA BANNER ===== --}}
 <section class="bg-gradient-to-br from-slate-900 to-slate-950 border-t border-slate-800 py-16">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl reveal-up">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl gsap-up">
         <div class="text-center mb-10">
-            <span class="inline-block text-[10px] font-black text-emerald-400 uppercase tracking-widest border border-emerald-500/20 bg-emerald-500/8 px-3 py-1 rounded-full mb-3">Tips Berkunjung</span>
+            <span class="inline-block text-[10px] font-black text-emerald-400 uppercase tracking-widest border border-emerald-800/20 bg-emerald-800/8 px-3 py-1 rounded-full mb-3">Tips Berkunjung</span>
             <h2 class="text-2xl font-black text-white">Persiapkan Kunjungan Anda</h2>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 gsap-stagger">
             @php
             $tips = [
                 ['icon'=>'🌡️','judul'=>'Bawa Jaket','desc'=>'Suhu di Tutur sejuk, sekitar 15–22°C. Terutama di pagi dan malam hari.'],
@@ -247,7 +228,7 @@
             ];
             @endphp
             @foreach($tips as $i => $tip)
-            <div class="reveal-up s{{ $i+1 }} bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 hover:border-emerald-500/30 transition-colors duration-300">
+            <div class="gsap-item bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 hover:border-emerald-800/30 transition-colors duration-300" style="opacity:0; transform:translateY(40px)">
                 <span class="text-2xl block mb-3">{{ $tip['icon'] }}</span>
                 <h4 class="text-sm font-black text-white mb-1.5">{{ $tip['judul'] }}</h4>
                 <p class="text-xs text-slate-400 font-medium leading-relaxed">{{ $tip['desc'] }}</p>
@@ -257,13 +238,11 @@
     </div>
 </section>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
-        }, { rootMargin:'0px 0px -40px 0px', threshold:0.05 });
-        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
-    });
-</script>
 
 @endsection
+
+
+
+
+
+

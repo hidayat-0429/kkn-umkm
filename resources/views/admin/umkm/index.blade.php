@@ -17,11 +17,11 @@
     {{-- 2. BANNER UTAMA --}}
     <div class="relative bg-slate-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl mb-10 overflow-hidden border border-slate-900">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-800/10 rounded-full blur-[80px]"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div class="max-w-2xl space-y-4">
-                <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 border border-emerald-800/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                     <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                     Modul Admin
                 </span>
@@ -49,14 +49,14 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between group hover:shadow-xl transition-all duration-300">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
                 </div>
                 <div>
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Total UMKM</p>
-                    <h3 class="text-2xl font-black text-slate-800 mt-0.5 tracking-tight">{{ $umkms->count() }}</h3>
+                    <h3 class="text-2xl font-black text-slate-800 mt-0.5 tracking-tight">{{ $umkms->total() }}</h3>
                 </div>
             </div>
         </div>
@@ -77,14 +77,14 @@
 
         <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between group hover:shadow-xl transition-all duration-300">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
                 <div>
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Status Web</p>
-                    <h3 class="text-xl font-black text-emerald-600 mt-0.5 tracking-tight">Aktif & Stabil</h3>
+                    <h3 class="text-xl font-black text-emerald-800 mt-0.5 tracking-tight">Aktif & Stabil</h3>
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
 
     {{-- 4. JUDUL DAFTAR --}}
     <div class="flex items-center gap-2.5 mb-6">
-        <div class="w-1 h-6 bg-emerald-500 rounded-full"></div>
+        <div class="w-1 h-6 bg-emerald-800 rounded-full"></div>
         <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Daftar Direktori UMKM Desa</h2>
     </div>
 
@@ -109,6 +109,22 @@
                 :description="$umkm->deskripsi"
                 :hoverable="true"
             >
+                {{-- Badge indikator kelengkapan data --}}
+                @if($umkm->sosmed_link || $umkm->whatsapp)
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                    @if($umkm->whatsapp)
+                        <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-100 text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide">
+                            📱 WA
+                        </span>
+                    @endif
+                    @if($umkm->sosmed_link)
+                        <span class="inline-flex items-center gap-1 bg-purple-50 text-purple-600 border border-purple-100 text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide">
+                            🔗 Sosmed
+                        </span>
+                    @endif
+                </div>
+                @endif
+
                 {{-- Bagian Tombol Aksi (Otomatis masuk ke slot footer x-card) --}}
                 <div class="grid grid-cols-2 gap-3 w-full">
                     {{-- Tombol Edit --}}
@@ -146,7 +162,7 @@
             {{-- TAMPILAN JIKA DATA KOSONG --}}
             <div class="col-span-full">
                 <div class="bg-white border border-slate-100 rounded-3xl shadow-sm p-12 md:p-20 text-center flex flex-col items-center justify-center">
-                    <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-6">
+                    <div class="w-20 h-20 bg-emerald-50 text-emerald-800 rounded-full flex items-center justify-center mb-6">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2 2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                         </svg>
@@ -170,6 +186,17 @@
 
     </div>
 
+    {{-- Pagination --}}
+    @if($umkms->hasPages())
+        <div class="mt-10 flex justify-center">
+            <div class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                {{ $umkms->links() }}
+            </div>
+        </div>
+    @endif
+
 </div>
 
 @endsection
+
+

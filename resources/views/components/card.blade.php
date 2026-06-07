@@ -16,8 +16,8 @@
     : '';
 
   $categoryColorMap = [
-    'emerald' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    'teal' => 'bg-teal-50 text-teal-700 border-teal-200',
+    'emerald' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    'teal' => 'bg-amber-50 text-amber-700 border-amber-200',
     'slate' => 'bg-slate-100 text-slate-700 border-slate-200',
   ];
 @endphp
@@ -50,7 +50,7 @@
   <div class="p-5 flex flex-col flex-1 justify-between space-y-4">
     <div class="space-y-1.5">
       @if($title)
-        <h3 class="text-lg font-bold text-slate-900 line-clamp-2 {{ $hoverable ? 'group-hover:text-emerald-600' : '' }} transition-colors duration-200">
+        <h3 class="text-lg font-bold text-slate-900 line-clamp-2 {{ $hoverable ? 'group-hover:text-emerald-800' : '' }} transition-colors duration-200">
           {{ $title }}
         </h3>
       @endif
@@ -68,7 +68,7 @@
         @if($slot->isNotEmpty())
           {{ $slot }}
         @elseif($href)
-          <a href="{{ $href }}" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
+          <a href="{{ $href }}" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 hover:text-emerald-800 transition-colors">
             <span>Lihat Detail</span>
             <svg class="w-3.5 h-3.5 {{ $hoverable ? 'group-hover:translate-x-1' : '' }} transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -79,3 +79,8 @@
     @endif
   </div>
 </div>
+
+
+
+
+

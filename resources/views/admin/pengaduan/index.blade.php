@@ -8,10 +8,10 @@
     <!-- Header Section (Premium Dark Mode Style) -->
     <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-8 overflow-hidden border border-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-800/10 rounded-full blur-[80px]"></div>
 
         <div class="relative z-10 space-y-4">
-            <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 border border-emerald-800/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                 <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 Layanan Masyarakat
             </span>
@@ -23,7 +23,7 @@
 
         <div class="relative z-10 shrink-0 self-start md:self-center">
             <div class="inline-flex items-center gap-4 bg-slate-900/50 border border-slate-800 p-4 rounded-2xl backdrop-blur-sm shadow-inner">
-                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-emerald-800/20 border border-emerald-800/30 flex items-center justify-center text-2xl shadow-sm">
                     📋
                 </div>
                 <div class="flex flex-col pr-2">
@@ -69,7 +69,7 @@
                                 <div>
                                     <a href="https://wa.me/{{ str_starts_with($laporan->nomor_hp, '0') ? '62'.substr($laporan->nomor_hp, 1) : $laporan->nomor_hp }}" 
                                        target="_blank" 
-                                       class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-500 text-emerald-600 hover:text-white rounded-xl text-xs font-bold transition-all duration-300 w-fit"
+                                       class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white rounded-xl text-xs font-bold transition-all duration-300 w-fit"
                                        title="Chat via WhatsApp"
                                     >
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -94,16 +94,16 @@
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Pending
                                     </span>
                                 @elseif($laporan->status == 'Diproses')
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200/60 uppercase tracking-wide">
-                                        <svg class="w-3.5 h-3.5 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200/60 uppercase tracking-wide">
+                                        <svg class="w-3.5 h-3.5 animate-spin text-amber-500" fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>
                                         Diproses
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/60 uppercase tracking-wide">
-                                        <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60 uppercase tracking-wide">
+                                        <svg class="w-3.5 h-3.5 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                                         </svg>
                                         Selesai
@@ -116,7 +116,7 @@
                                     @if($laporan->status == 'Pending')
                                         <form action="{{ route('admin.pengaduan.status', [$laporan->id, 'Diproses']) }}" method="POST">
                                             @csrf @method('PATCH')
-                                            <button type="submit" class="w-full bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-sm">
+                                            <button type="submit" class="w-full bg-amber-50 hover:bg-amber-600 text-amber-600 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-sm">
                                                 Proses Laporan
                                             </button>
                                         </form>
@@ -125,7 +125,7 @@
                                     @if($laporan->status == 'Diproses' || $laporan->status == 'Pending')
                                         <form action="{{ route('admin.pengaduan.status', [$laporan->id, 'Selesai']) }}" method="POST">
                                             @csrf @method('PATCH')
-                                            <button type="submit" class="w-full bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-sm">
+                                            <button type="submit" class="w-full bg-emerald-50 hover:bg-emerald-800 text-emerald-800 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all duration-300 shadow-sm">
                                                 Tandai Selesai
                                             </button>
                                         </form>
@@ -167,3 +167,6 @@
 
 </div>
 @endsection
+
+
+

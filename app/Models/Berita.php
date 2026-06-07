@@ -10,6 +10,7 @@ class Berita extends Model
     'judul',
     'slug',
     'isi',
-    'gambar'
+    'foto'
 ];
 }
+

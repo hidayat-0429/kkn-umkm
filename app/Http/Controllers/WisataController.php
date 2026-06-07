@@ -26,17 +26,22 @@ class WisataController extends Controller
                   ->orWhere('deskripsi', 'like', '%' . $request->search . '%');
         }
 
+        // Fitur Filter Kategori / Tipe Wisata
+        if ($request->filled('kategori')) {
+            $query->where('kategori', 'like', '%' . $request->kategori . '%');
+        }
+
         // Ambil data terbaru, batasi 8 data per halaman
         $wisatas = $query->latest()->paginate(8)->withQueryString();
 
-        return view('wisata', compact('wisatas'));
+        return view('wisata.index', compact('wisatas'));
     }
 
     // 2. Tampilan Detail Wisata Publik
-    public function detail($id)
+    public function show($id)
     {
         $wisata = Wisata::findOrFail($id);
-        return view('wisata-detail', compact('wisata'));
+        return view('wisata.show', compact('wisata'));
     }
 
 
@@ -58,13 +63,13 @@ class WisataController extends Controller
         $wisatas = $query->latest()->paginate(10)->withQueryString();
 
         // Mengarah ke file resources/views/admin/wisata.blade.php
-        return view('admin.wisata', compact('wisatas'));
+        return view('admin.wisata.index', compact('wisatas'));
     }
 
     // 4. Form Tambah Wisata Baru
     public function create()
     {
-        return view('admin.wisata-create');
+        return view('admin.wisata.create');
     }
 
     // 5. Proses Simpan Wisata Baru ke Database
@@ -78,6 +83,7 @@ class WisataController extends Controller
             'harga'       => 'required|numeric', // <-- Tambahan kolom Harga
             'lokasi'      => 'required|string',  // <-- Tambahan kolom Lokasi
             'foto'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Maksimal 2MB
+            'video_url'   => 'nullable|url|max:255', // <-- Baru: Link YouTube
         ]);
 
         $data = $request->all();
@@ -96,7 +102,7 @@ class WisataController extends Controller
     public function edit($id)
     {
         $wisata = Wisata::findOrFail($id);
-        return view('admin.wisata-edit', compact('wisata'));
+        return view('admin.wisata.edit', compact('wisata'));
     }
 
     // 7. Proses Update / Simpan Perubahan Data Wisata
@@ -112,6 +118,7 @@ class WisataController extends Controller
             'harga'       => 'required|numeric', // <-- Tambahan kolom Harga
             'lokasi'      => 'required|string',  // <-- Tambahan kolom Lokasi
             'foto'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'video_url'   => 'nullable|url|max:255', // <-- Baru: Link YouTube
         ]);
 
         $data = $request->all();
@@ -145,3 +152,4 @@ class WisataController extends Controller
         return redirect()->route('admin.wisata')->with('success', 'Destinasi wisata berhasil dihapus dari sistem.');
     }
 }
+

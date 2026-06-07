@@ -17,16 +17,16 @@
 
         <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-10 overflow-hidden border border-slate-900">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.15),transparent_50%)]"></div>
-            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-[80px]"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-800/10 rounded-full blur-[80px]"></div>
 
             <div class="relative z-10 space-y-4">
-                <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-800/10 border border-emerald-800/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                     <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                     Form Administrasi Warta
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Tulis Berita Desa Baru</h1>
                 <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl opacity-90">
-                    Publikasikan informasi, pengumuman, atau agenda kegiatan desa terbaru untuk warga Desa Tutur. Pastikan konten informatif dan menggunakan gambar pendukung yang jelas.
+                    Publikasikan informasi, pengumuman, atau agenda kegiatan desa terbaru untuk warga Desa Tutur. Pastikan konten informatif dan menggunakan foto pendukung yang jelas.
                 </p>
             </div>
         </div>
@@ -56,7 +56,7 @@
 
                 <div class="space-y-3 w-full">
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Foto / Gambar Pendukung <span class="text-red-600 ml-0.5">*</span>
+                        Foto / foto Pendukung <span class="text-red-600 ml-0.5">*</span>
                     </label>
                     
                     <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex justify-center">
@@ -69,17 +69,17 @@
                     </div>
 
                     <div class="flex items-center justify-center w-full">
-                        <label for="gambar" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
+                        <label for="foto" class="group flex flex-col items-center justify-center w-full py-4 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-white hover:bg-emerald-50/50 hover:border-emerald-400 transition-all duration-200">
                             <div class="flex flex-col items-center justify-center">
-                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-700 transition-colors">
-                                    <span class="font-bold text-emerald-600">Klik untuk mencari foto</span> dari perangkat Anda
+                                <p class="text-sm font-medium text-slate-500 group-hover:text-emerald-800 transition-colors">
+                                    <span class="font-bold text-emerald-800">Klik untuk mencari foto</span> dari perangkat Anda
                                 </p>
                                 <p class="text-[11px] font-bold text-slate-400 mt-1">Format: JPG, JPEG, PNG (Maks. 2MB)</p>
                             </div>
                             <input 
                                 type="file" 
-                                name="gambar" 
-                                id="gambar" 
+                                name="foto" 
+                                id="foto" 
                                 accept="image/*" 
                                 class="hidden" 
                                 required
@@ -88,7 +88,7 @@
                         </label>
                     </div>
 
-                    @error('gambar')
+                    @error('foto')
                         <p class="text-xs text-rose-600 font-medium mt-1 flex items-center gap-1">
                             ⚠️ {{ $message }}
                         </p>
@@ -107,7 +107,7 @@
                     <a href="{{ route('admin.berita') }}" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition-all duration-200 text-sm">
                         Batalkan
                     </a>
-                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-md shadow-emerald-600/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-800 text-white font-bold shadow-md shadow-emerald-800/20 hover:shadow-none transition-all duration-200 text-sm flex items-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                         </svg>
@@ -142,3 +142,5 @@
     }
 </script>
 @endsection
+
+

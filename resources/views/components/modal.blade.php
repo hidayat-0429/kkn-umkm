@@ -76,3 +76,8 @@ $maxWidth = [
         {{ $slot }}
     </div>
 </div>
+
+
+
+
+

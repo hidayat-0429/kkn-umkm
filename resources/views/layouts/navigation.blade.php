@@ -3,22 +3,30 @@
         <div class="flex justify-between items-center h-20">
             
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-emerald-600/20 group-hover:scale-105 transition duration-300">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-800 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-emerald-800/20 group-hover:scale-105 transition duration-300">
                     <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h2 class="font-bold text-slate-900 text-base group-hover:text-emerald-600 transition-colors">Admin Area</h2>
+                    <h2 class="font-bold text-slate-900 text-base group-hover:text-emerald-800 transition-colors">Admin Area</h2>
                     <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Desa Mandiri</p>
                 </div>
             </a>
 
             <div class="hidden md:flex items-center gap-6">
                 
-                <a href="/admin/umkm" class="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-600 transition">
+                <a href="/admin/umkm" class="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-800 transition">
                     <i data-lucide="store" class="w-4 h-4"></i> Katalog UMKM
                 </a>
                 
-                <a href="/admin/umkm/create" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-600/20 hover:bg-emerald-700 hover:-translate-y-0.5 transition-all duration-300">
+                <a href="{{ route('admin.settings') }}" class="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-800 transition ml-4">
+                    <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan Web
+                </a>
+                
+                <a href="{{ route('admin.aparatur') }}" class="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-800 transition ml-4">
+                    <i data-lucide="users" class="w-4 h-4"></i> Perangkat Desa
+                </a>
+                
+                <a href="/admin/umkm/create" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-sm font-bold shadow-md shadow-emerald-800/20 hover:bg-emerald-800 hover:-translate-y-0.5 transition-all duration-300">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah UMKM
                 </a>
                 
@@ -29,7 +37,7 @@
                         </div>
                         <div class="text-left hidden lg:block">
                             <p class="font-bold text-sm text-slate-900 leading-tight">{{ Auth::user()->name ?? 'Administrator' }}</p>
-                            <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Admin</p>
+                            <p class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Admin</p>
                         </div>
                     </div>
                     
@@ -70,11 +78,19 @@
             </div>
         </div>
 
-        <a href="/admin/umkm" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition">
+        <a href="/admin/umkm" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
             <i data-lucide="store" class="w-5 h-5"></i> Kelola UMKM
         </a>
+
+        <a href="{{ route('admin.settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
+            <i data-lucide="settings" class="w-5 h-5"></i> Pengaturan Web
+        </a>
         
-        <a href="/admin/umkm/create" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold shadow-md shadow-emerald-600/20 transition">
+        <a href="{{ route('admin.aparatur') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">
+            <i data-lucide="users" class="w-5 h-5"></i> Perangkat Desa
+        </a>
+        
+        <a href="/admin/umkm/create" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-emerald-800 text-white text-sm font-bold shadow-md shadow-emerald-800/20 transition">
             <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah UMKM Baru
         </a>
 
@@ -86,3 +102,5 @@
         </form>
     </div>
 </nav>
+
+

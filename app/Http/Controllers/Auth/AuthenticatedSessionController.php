@@ -28,7 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect('/admin/umkm');
+        // UBAH BARIS INI: Sesuaikan dengan URL dashboard Anda
+        // Jika URL dashboard Anda adalah /dashboard
+        return redirect()->intended('/dashboard');
     }
 
     /**
