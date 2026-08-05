@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Panel Dashboard Admin - Desa Tutur')
 
@@ -7,11 +7,11 @@
     
     <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-2xl mb-10 overflow-hidden border border-slate-900">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_50%)] pointer-events-none"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-amber-500/8 rounded-full blur-[80px] pointer-events-none"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500/8 rounded-full blur-[80px] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-2xl space-y-4">
-            <span class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
-                <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
+            <span class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 Sistem Pusat Data Desa Tutur
             </span>
             <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-none">Selamat Datang, Admin!</h1>
@@ -35,7 +35,7 @@
         </div>
 
         <div class="bg-white px-5 py-4 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4 group hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
-            <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+            <div class="w-10 h-10 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300">
                 <svg class="w-5 h-5 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
             </div>
             <div>
@@ -55,7 +55,7 @@
         </div>
 
         <div class="bg-white px-5 py-4 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4 group hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
-            <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+            <div class="w-10 h-10 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300">
                 <svg class="w-5 h-5 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
             </div>
             <div>
@@ -68,7 +68,7 @@
 
     {{-- UNIFIED QUICK ACCESS --}}
     <div class="flex items-center gap-2.5 mb-6">
-        <div class="w-1.5 h-6 bg-amber-500 rounded-full"></div>
+        <div class="w-1.5 h-6 bg-emerald-600 rounded-full"></div>
         <h2 class="text-lg font-black text-slate-900 tracking-tight">Akses Cepat Manajemen Terintegrasi</h2>
     </div>
 
@@ -94,17 +94,17 @@
 
         {{-- UMKM --}}
         <a href="{{ route('admin.umkm') }}"
-           class="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-amber-500/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="h-1 w-full bg-amber-400 rounded-t-2xl"></div>
+           class="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="h-1 w-full bg-emerald-600 rounded-t-2xl"></div>
             <div class="p-5 flex-1 flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300">
                     <svg class="w-5 h-5 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
                 </div>
                 <div class="flex-1">
-                    <h4 class="font-black text-slate-800 text-sm group-hover:text-amber-600 transition-colors tracking-tight">Manajemen UMKM</h4>
+                    <h4 class="font-black text-slate-800 text-sm group-hover:text-emerald-800 transition-colors tracking-tight">Manajemen UMKM</h4>
                     <p class="text-[11px] leading-relaxed text-slate-400 mt-1 font-medium">Daftarkan, pantau, validasi, dan perbarui data usaha warga desa.</p>
                 </div>
-                <span class="text-[10px] font-black text-amber-500 uppercase tracking-wider flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
+                <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wider flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
                     Buka <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </span>
             </div>
@@ -130,17 +130,17 @@
 
         {{-- Aduan Warga --}}
         <a href="{{ route('admin.pengaduan.index') }}"
-           class="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-amber-500/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-            <div class="h-1 w-full bg-amber-500 rounded-t-2xl"></div>
+           class="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+            <div class="h-1 w-full bg-emerald-600 rounded-t-2xl"></div>
             <div class="p-5 flex-1 flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-white transition-all duration-300">
                     <svg class="w-5 h-5 stroke-[1.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 </div>
                 <div class="flex-1">
-                    <h4 class="font-black text-slate-800 text-sm group-hover:text-amber-600 transition-colors tracking-tight">Aduan Warga</h4>
+                    <h4 class="font-black text-slate-800 text-sm group-hover:text-emerald-800 transition-colors tracking-tight">Aduan Warga</h4>
                     <p class="text-[11px] leading-relaxed text-slate-400 mt-1 font-medium">Verifikasi status laporan aduan dan aspirasi interaktif warga.</p>
                 </div>
-                <span class="text-[10px] font-black text-amber-500 uppercase tracking-wider flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
+                <span class="text-[10px] font-black text-emerald-800 uppercase tracking-wider flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
                     Buka <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </span>
             </div>

@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Manajemen Wisata Desa - Dashboard Admin')
 
 @section('content')
@@ -108,7 +107,7 @@
                                         </span>
                                     @endif
                                     @if($wisata->lokasi)
-                                        <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-500 border border-amber-100 text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide">
+                                        <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-600 border border-emerald-100 text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide">
                                             📍 Maps
                                         </span>
                                     @endif
@@ -135,7 +134,7 @@
                                 <div class="flex items-center justify-center gap-2">
                                     <a 
                                         href="{{ route('admin.wisata.edit', $wisata->id) }}" 
-                                        class="inline-flex items-center justify-center w-10 h-10 bg-amber-50 hover:bg-amber-500 text-amber-600 hover:text-white rounded-xl transition-all duration-300 shadow-sm" 
+                                        class="inline-flex items-center justify-center w-10 h-10 bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white rounded-xl transition-all duration-300 shadow-sm" 
                                         title="Ubah Data"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

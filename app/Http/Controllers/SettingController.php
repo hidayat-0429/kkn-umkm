@@ -72,9 +72,20 @@ class SettingController extends Controller
 
         foreach ($textFields as $field) {
             if ($request->has($field)) {
+                $value = $request->input($field) ?? '';
+
+                // Sanitasi khusus untuk map_iframe — hanya izinkan tag <iframe> dari Google Maps
+                if ($field === 'map_iframe' && !empty($value)) {
+                    $value = strip_tags($value, '<iframe>');
+                    // Pastikan src berasal dari domain Google Maps yang terpercaya
+                    if (!preg_match('/src=["\']https:\/\/(www\.)?google\.com\/maps\/embed/i', $value)) {
+                        $value = ''; // Tolak jika bukan dari Google Maps
+                    }
+                }
+
                 Setting::updateOrCreate(
                     ['key' => $field],
-                    ['value' => $request->input($field) ?? '', 'type' => 'text']
+                    ['value' => $value, 'type' => 'text']
                 );
             }
         }

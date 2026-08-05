@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Pengaturan Website - Admin')
 
 @section('content')
@@ -78,7 +77,7 @@
             {{-- 1. TAB: GOOGLE MAPS --}}
             <div id="tab-maps" class="tab-panel space-y-6">
                 <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">🗺️</div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-lg shrink-0">🗺️</div>
                     <div>
                         <h2 class="text-base font-black text-slate-900">Lokasi Peta Desa (Google Maps)</h2>
                         <p class="text-xs text-slate-400 mt-0.5">Tampilkan peta wilayah interaktif pada halaman publik profil desa.</p>
@@ -93,9 +92,9 @@
                         <textarea name="map_iframe" rows="5"
                             class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-800/20 focus:border-emerald-800 outline-none transition-all font-mono"
                             placeholder='<iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" ...></iframe>'>{{ old('map_iframe', $settings['map_iframe'] ?? '') }}</textarea>
-                        <div class="mt-2 bg-amber-50 border border-amber-100 rounded-xl p-3 flex gap-2">
-                            <svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <p class="text-xs text-amber-700">Buka <strong>Google Maps</strong> → Cari lokasi → Klik <strong>Bagikan</strong> → <strong>Sematkan Peta</strong> → Salin kode <code class="bg-amber-100 px-1 rounded">&lt;iframe ...&gt;</code> lalu tempel di sini.</p>
+                        <div class="mt-2 bg-emerald-50 border border-emerald-100 rounded-xl p-3 flex gap-2">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <p class="text-xs text-emerald-800">Buka <strong>Google Maps</strong> → Cari lokasi → Klik <strong>Bagikan</strong> → <strong>Sematkan Peta</strong> → Salin kode <code class="bg-emerald-100 px-1 rounded">&lt;iframe ...&gt;</code> lalu tempel di sini.</p>
                         </div>
                     </div>
 
@@ -152,7 +151,7 @@
             {{-- 3. TAB: SEJARAH --}}
             <div id="tab-sejarah" class="tab-panel space-y-6 hidden">
                 <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">📖</div>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-lg shrink-0">📖</div>
                     <div>
                         <h2 class="text-base font-black text-slate-900">Sejarah & Riwayat</h2>
                         <p class="text-xs text-slate-400 mt-0.5">Atur teks narasi sejarah desa serta tahun pendiriannya.</p>

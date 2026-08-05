@@ -91,7 +91,7 @@
                 <div class="avatar-ring w-20 h-20 mx-auto">
                     <div class="avatar-inner overflow-hidden">
                         @if($kades && $kades->foto)
-                            <img src="{{ asset('storage/' . $kades->foto) }}" class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/' . $kades->foto) }}" alt="{{ $kades->nama ?? 'Kepala Desa' }}" class="w-full h-full object-cover">
                         @else
                             <svg class="w-10 h-10 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -138,7 +138,7 @@
             <div class="group bg-white rounded-[24px] border border-slate-200/80 shadow-lg shadow-slate-100/80 p-7 text-center hover:-translate-y-1.5 hover:shadow-xl transition-all duration-400">
                 <div class="w-16 h-16 bg-slate-100 rounded-2xl mx-auto flex items-center justify-center text-slate-500 mb-4 {{ $rotateClass }} group-hover:rotate-0 transition-transform duration-400 border border-slate-200/60 overflow-hidden">
                     @if($person->foto)
-                        <img src="{{ asset('storage/' . $person->foto) }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/' . $person->foto) }}" alt="{{ $person->nama }}" class="w-full h-full object-cover">
                     @else
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -167,7 +167,7 @@
             <div class="gsap-up s{{ $loop->iteration }} group bg-white p-6 rounded-2xl border border-slate-200/70 shadow-md shadow-slate-100/80 text-center hover:shadow-xl hover:-translate-y-1 hover:border-emerald-200 transition-all duration-400">
                 <div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-xl mx-auto flex items-center justify-center text-slate-400 mb-4 group-hover:bg-emerald-50 group-hover:text-emerald-800 group-hover:border-emerald-100 transition-all duration-400 overflow-hidden">
                     @if($k->foto)
-                        <img src="{{ asset('storage/' . $k->foto) }}" class="w-full h-full object-cover">
+                        <img src="{{ asset('storage/' . $k->foto) }}" alt="{{ $k->nama }}" class="w-full h-full object-cover">
                     @else
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>

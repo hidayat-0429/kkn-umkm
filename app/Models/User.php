@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -32,6 +33,20 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    /**
+     * Konstanta role yang tersedia.
+     */
+    const ROLE_ADMIN = 'admin';
+    const ROLE_USER = 'user';
+
+    /**
+     * Cek apakah user ini adalah admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN || $this->id === 1;
+    }
 
     /**
      * Get the attributes that should be cast.

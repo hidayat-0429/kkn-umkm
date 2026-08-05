@@ -9,6 +9,7 @@ use App\Http\Controllers\PengaduanController;
 use App\Http\Controllers\WisataController; // <-- BARU: Import Controller Wisata
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\AparaturController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,7 +52,9 @@ Route::get('/berita/{slug}', [BeritaController::class, 'show'])->name('berita.sh
 
 // Rute untuk Publik (Warga)
 Route::get('/lapor', [PengaduanController::class, 'index'])->name('lapor.index');
-Route::post('/lapor', [PengaduanController::class, 'store'])->name('lapor.store');
+Route::post('/lapor', [PengaduanController::class, 'store'])
+    ->middleware('throttle:5,1') // Maks 5 submit per menit per IP — anti spam
+    ->name('lapor.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -60,23 +63,16 @@ Route::post('/lapor', [PengaduanController::class, 'store'])->name('lapor.store'
 */
 Route::middleware(['auth'])->group(function () {
 
-    // Dashboard Utama Admin
-    Route::get('/dashboard', function () {
-        $totalBerita = \App\Models\Berita::count();
-        $totalUmkm = \App\Models\Umkm::count();
-        $totalPengaduan = \App\Models\Pengaduan::count(); 
-        $totalWisata = \App\Models\Wisata::count(); // <-- BARU: Tambahan hitungan untuk widget wisata di dashboard
-
-        return view('dashboard', compact('totalBerita', 'totalUmkm', 'totalPengaduan', 'totalWisata'));
-    })->name('dashboard');
+    // Dashboard Admin
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Pengaturan Profil
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // PANEL UTAMA ADMIN
-    Route::prefix('admin')->name('admin.')->group(function () {
+    // PANEL UTAMA ADMIN (Hanya bisa diakses oleh user dengan role 'admin')
+    Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
         
         // CRUD Berita Desa
         Route::get('/berita', [BeritaController::class, 'admin'])->name('berita');

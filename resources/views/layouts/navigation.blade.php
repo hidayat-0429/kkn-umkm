@@ -3,7 +3,7 @@
         <div class="flex justify-between items-center h-20">
             
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-800 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-emerald-800/20 group-hover:scale-105 transition duration-300">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-800 to-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-800/20 group-hover:scale-105 transition duration-300">
                     <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 </div>
                 <div>

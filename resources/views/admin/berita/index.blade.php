@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Manajemen Berita - Admin Panel')
 
 @section('content')
@@ -91,7 +90,7 @@
                                 <div class="flex items-center justify-center gap-2">
                                     <a 
                                         href="{{ route('admin.berita.edit', $b->id) }}" 
-                                        class="inline-flex items-center justify-center w-10 h-10 bg-amber-50 hover:bg-amber-500 text-amber-600 hover:text-white rounded-xl transition-all duration-300 shadow-sm"
+                                        class="inline-flex items-center justify-center w-10 h-10 bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white rounded-xl transition-all duration-300 shadow-sm"
                                         title="Edit Berita"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

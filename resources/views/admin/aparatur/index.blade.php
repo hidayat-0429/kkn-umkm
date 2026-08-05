@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Perangkat Desa - Dashboard Admin')
 
 @section('content')
@@ -71,7 +70,7 @@
                         <td class="p-6">
                             @php
                                 $levelLabels = [1 => 'Kepala Desa', 2 => 'Sekretaris/Bendahara', 3 => 'Kaur / Kasi'];
-                                $levelColors = [1 => 'bg-amber-50 text-amber-700 border-amber-100', 2 => 'bg-amber-50 text-amber-700 border-amber-100', 3 => 'bg-slate-50 text-slate-600 border-slate-200'];
+                                $levelColors = [1 => 'bg-emerald-50 text-emerald-800 border-emerald-100', 2 => 'bg-emerald-50 text-emerald-800 border-emerald-100', 3 => 'bg-slate-50 text-slate-600 border-slate-200'];
                             @endphp
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border {{ $levelColors[$aparatur->level] ?? 'bg-slate-50 text-slate-600 border-slate-200' }}">
                                 L{{ $aparatur->level }} &mdash; {{ $levelLabels[$aparatur->level] ?? '-' }}
@@ -79,7 +78,7 @@
                         </td>
                         <td class="p-6 text-center">
                             <div class="flex items-center justify-center gap-2">
-                                <a href="{{ route('admin.aparatur.edit', $aparatur->id) }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white transition-all duration-200 shadow-sm" title="Edit">
+                                <a href="{{ route('admin.aparatur.edit', $aparatur->id) }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-600 hover:text-white transition-all duration-200 shadow-sm" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                 </a>
                                 <form action="{{ route('admin.aparatur.destroy', $aparatur->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus perangkat ini?');">

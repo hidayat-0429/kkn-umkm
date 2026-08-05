@@ -36,13 +36,7 @@
     {{-- Content in Hero --}}
     <div class="absolute inset-0 flex flex-col justify-end pb-12">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 afu d1">
-            <nav class="flex items-center gap-2 text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-4">
-                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a>
-                <span class="text-slate-500">/</span>
-                <a href="{{ route('wisata') }}" class="hover:text-white transition-colors">Wisata</a>
-                <span class="text-slate-500">/</span>
-                <span class="text-white">{{ $wisata->kategori ?? 'Destinasi' }}</span>
-            </nav>
+            <x-breadcrumb theme="dark" :links="['Wisata' => route('wisata'), ($wisata->nama_wisata ?? 'Destinasi') => '']" />
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight max-w-4xl drop-shadow-lg">
                 {{ $wisata->nama_wisata }}
             </h1>
@@ -77,14 +71,14 @@
                         <span class="w-1.5 h-6 bg-emerald-800 rounded-full"></span>
                         Tentang Destinasi
                     </h2>
-                    <div class="prose prose-slate max-w-none text-slate-600 text-[15px] leading-relaxed font-medium">
+                    <div class="prose prose-emerald prose-slate max-w-none text-slate-600 text-[15px] leading-relaxed font-medium">
                         {!! nl2br(e($wisata->deskripsi)) !!}
                     </div>
                 </div>
 
                 {{-- Aturan / Tips --}}
                 <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="bg-gradient-to-br from-emerald-50 to-amber-50 border border-emerald-100 p-6 rounded-3xl">
+                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-50 border border-emerald-100 p-6 rounded-3xl">
                         <h4 class="text-sm font-black text-emerald-800 uppercase tracking-widest mb-4 flex items-center gap-2">
                             <svg class="w-5 h-5 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             Saran Berkunjung
@@ -137,7 +131,7 @@
                     <div class="space-y-5">
                         {{-- Harga --}}
                         <div class="info-row">
-                            <div class="info-icon bg-amber-50 text-amber-500">
+                            <div class="info-icon bg-emerald-50 text-emerald-500">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
                             </div>
                             <div>
@@ -188,7 +182,7 @@
                     @if($wisata->lokasi)
                     <div class="mt-6 pt-6 border-t border-slate-100">
                         <a href="{{ $mapsUrl }}" target="_blank"
-                           class="flex items-center justify-center gap-2.5 w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-black py-4 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all duration-300">
+                           class="flex items-center justify-center gap-2.5 w-full bg-emerald-500 hover:bg-emerald-800 text-white text-sm font-black py-4 rounded-2xl shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all duration-300">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                             Buka di Google Maps
                         </a>

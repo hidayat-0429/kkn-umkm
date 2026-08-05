@@ -17,7 +17,7 @@
 
   $categoryColorMap = [
     'emerald' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    'teal' => 'bg-amber-50 text-amber-700 border-amber-200',
+    'teal' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
     'slate' => 'bg-slate-100 text-slate-700 border-slate-200',
   ];
 @endphp

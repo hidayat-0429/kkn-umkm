@@ -86,7 +86,7 @@ class WisataController extends Controller
             'video_url'   => 'nullable|url|max:255', // <-- Baru: Link YouTube
         ]);
 
-        $data = $request->all();
+        $data = $request->only(['nama_wisata', 'kategori', 'deskripsi', 'jam_buka', 'harga', 'lokasi', 'video_url']);
 
         // Handle Upload Foto jika ada
         if ($request->hasFile('foto')) {
@@ -121,7 +121,7 @@ class WisataController extends Controller
             'video_url'   => 'nullable|url|max:255', // <-- Baru: Link YouTube
         ]);
 
-        $data = $request->all();
+        $data = $request->only(['nama_wisata', 'kategori', 'deskripsi', 'jam_buka', 'harga', 'lokasi', 'video_url']);
 
         // Handle Ganti Foto Baru
         if ($request->hasFile('foto')) {

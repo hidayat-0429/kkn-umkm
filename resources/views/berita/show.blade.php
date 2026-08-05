@@ -22,16 +22,9 @@
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-4xl">
         
-        {{-- TOMBOL KEMBALI --}}
+        {{-- BREADCRUMB --}}
         <div class="mb-8 afu d1">
-            <a href="{{ route('berita') }}" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-emerald-400 transition-colors group">
-                <div class="bg-slate-900 border border-slate-800 p-1.5 rounded-lg group-hover:border-emerald-800/30 group-hover:bg-emerald-800/10 transition-all">
-                    <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                </div>
-                <span>Kembali ke Daftar Berita</span>
-            </a>
+            <x-breadcrumb theme="dark" :links="['Berita' => route('berita'), Str::limit($berita->judul, 30) => '']" />
         </div>
 
         {{-- METADATA --}}
@@ -83,7 +76,7 @@
             <div class="p-6 sm:p-10 md:p-12 lg:p-16">
                 
                 {{-- ISI ARTIKEL --}}
-                <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed text-base md:text-[17px] text-left sm:text-justify font-medium">
+                <div class="prose prose-emerald prose-slate max-w-none text-slate-600 leading-relaxed text-base md:text-[17px] text-left sm:text-justify font-medium">
                     {!! nl2br(e($berita->konten ?? $berita->isi)) !!}
                 </div>
 

@@ -4,19 +4,6 @@
 
 @section('content')
 
-<style>
-    @keyframes fadeInUp {
-        from { opacity:0; transform:translateY(24px); }
-        to   { opacity:1; transform:translateY(0); }
-    }
-    .afu { opacity:0; animation:fadeInUp .75s cubic-bezier(.16,1,.3,1) forwards; }
-    .d1{animation-delay:80ms} .d2{animation-delay:200ms} .d3{animation-delay:340ms}
-    .card-wisata { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
-    .card-wisata:hover { transform:translateY(-6px); box-shadow:0 24px 48px rgba(0,0,0,0.1); }
-    .search-input { transition:all .25s ease; }
-    .search-input:focus { background:white; box-shadow:0 0 0 4px rgba(16,185,129,0.1); border-color:#10b981; }
-    .price-badge { font-variant-numeric: tabular-nums; }
-</style>
 
 {{-- ===== HERO ===== --}}
 <section class="relative bg-slate-950 pt-16 pb-32 lg:pt-20 lg:pb-40 overflow-hidden">
@@ -104,77 +91,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 gsap-stagger">
 
         @forelse($wisatas as $wisata)
-        <div class="gsap-item card-wisata group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full" style="opacity:0; transform:translateY(40px)">
-
-            {{-- Image --}}
-            <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
-                <img
-                    src="{{ $wisata->foto ? asset('storage/' . $wisata->foto) : '' }}"
-                    alt="{{ $wisata->nama_wisata }}"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-107"
-                    onerror="this.src='https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800'"
-                >
-                {{-- Overlay on hover --}}
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
-
-                {{-- Badges --}}
-                <div class="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-start">
-                    @if($wisata->kategori)
-                    <span class="bg-white/95 backdrop-blur-sm text-slate-800 text-[9px] font-black px-2 py-1 rounded-lg border border-slate-200/60 uppercase tracking-wider shadow-sm">
-                        {{ $wisata->kategori }}
-                    </span>
-                    @endif
-                    <span class="price-badge ml-auto text-[9px] font-black px-2.5 py-1 rounded-lg shadow-sm
-                        {{ ($wisata->harga ?? 0) > 0 ? 'bg-amber-500 text-white' : 'bg-emerald-800 text-white' }}">
-                        @if(($wisata->harga ?? 0) > 0)
-                            Rp {{ number_format($wisata->harga, 0, ',', '.') }}
-                        @else
-                            Gratis
-                        @endif
-                    </span>
-                </div>
-
-                {{-- Quick view on hover --}}
-                <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out">
-                    <a href="{{ route('wisata.show', $wisata->id) }}"
-                       class="block w-full bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-black text-center py-2.5 rounded-xl hover:bg-emerald-800 hover:text-white transition-all duration-300">
-                        Lihat Detail Lengkap
-                    </a>
-                </div>
-            </div>
-
-            {{-- Content --}}
-            <div class="p-5 flex flex-col flex-1 gap-4">
-                <div class="flex-1 space-y-1.5">
-                    <h3 class="text-base font-black text-slate-900 line-clamp-1 group-hover:text-emerald-800 transition-colors duration-300 tracking-tight">
-                        {{ $wisata->nama_wisata }}
-                    </h3>
-                    <p class="text-slate-500 text-xs line-clamp-2 leading-relaxed font-medium">
-                        {{ \Illuminate\Support\Str::limit($wisata->deskripsi, 85) }}
-                    </p>
-                </div>
-
-                {{-- Info Row --}}
-                <div class="flex items-center gap-3 text-xs font-bold text-slate-400">
-                    @if($wisata->jam_buka)
-                    <span class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        {{ $wisata->jam_buka }}
-                    </span>
-                    @endif
-                </div>
-
-                {{-- Action --}}
-                <div class="pt-3 border-t border-slate-100">
-                    <a href="{{ route('wisata.show', $wisata->id) }}"
-                       class="block w-full text-center text-xs font-black text-emerald-800 bg-emerald-50/80 hover:bg-emerald-800 hover:text-white py-2.5 rounded-xl transition-all duration-300">
-                        Detail & Rute →
-                    </a>
-                </div>
-            </div>
-
-        </div>
+        <x-card-wisata :wisata="$wisata" class="gsap-item" style="opacity:0; transform:translateY(40px)" />
 
         @empty
         {{-- Empty State --}}

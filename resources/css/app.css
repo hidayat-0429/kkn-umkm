@@ -1,3 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    /* Animations */
+    @keyframes ambientPulse {
+        0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+        50% { transform: scale(1.08) translate(3%, 4%); opacity: 0.8; }
+    }
+    @keyframes gradientMove {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .ambient1 { animation: ambientPulse 9s ease-in-out infinite alternate; }
+    .ambient2 { animation: ambientPulse 13s ease-in-out infinite alternate-reverse; }
+    
+    .hero-gradient-text {
+        background: linear-gradient(135deg, #6ee7b7, #f59e0b, #6ee7b7);
+        background-size: 200% 200%;
+        animation: gradientMove 3.5s ease infinite;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-num { font-variant-numeric: tabular-nums; }
+    
+    .grid-bg {
+        background-image: linear-gradient(rgba(15,23,42,1) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(15,23,42,1) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
+    }
+
+    /* Cards */
+    .card-hover, .card-umkm { 
+        transition: all 0.4s cubic-bezier(0.16,1,0.3,1); 
+    }
+    .card-hover:hover, .card-umkm:hover { 
+        transform: translateY(-6px); 
+        box-shadow: 0 24px 50px rgba(0,0,0,0.08); 
+    }
+
+    /* Swiper Custom */
+    .swiper-pagination-bullet { background: #94a3b8; opacity: 1; }
+    .swiper-pagination-bullet-active { background: #d97706; transform: scaleX(2.5); border-radius: 4px; transition: all 0.3s; }
+    .swiper-button-next, .swiper-button-prev {
+        width: 44px; height: 44px;
+        background: white; border-radius: 50%;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+        border: 1px solid #e2e8f0;
+        color: #475569 !important;
+    }
+    .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: 900; }
+    .swiper-button-disabled { opacity: 0 !important; }
+
+    /* Other Utilities */
+    .hero-word { display: inline-block; overflow: hidden; }
+    .hero-word-inner { display: inline-block; transform: translateY(110%); }
+
+    /* Fade-in Utilities */
+    .afu { opacity: 0; animation: fadeInUp .75s cubic-bezier(.16,1,.3,1) forwards; }
+    .d1 { animation-delay: 80ms; }
+    .d2 { animation-delay: 200ms; }
+    .d3 { animation-delay: 340ms; }
+
+    .search-input { transition: all .25s ease; }
+    .search-input:focus { background: white; box-shadow: 0 0 0 4px rgba(16,185,129,0.1); border-color: #10b981; }
+}

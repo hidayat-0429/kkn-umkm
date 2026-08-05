@@ -37,7 +37,7 @@ class AparaturController extends Controller
             }
             $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
             $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
-            $data\['foto'\] = 'aparatur/' . $filename;
+            $data['foto'] = 'aparatur/' . $filename;
         }
 
         Aparatur::create($data);
@@ -74,7 +74,7 @@ class AparaturController extends Controller
             }
             $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
             $manager->read($file)->scaleDown(width: 800)->save($path . '/' . $filename, quality: 80);
-            $data\['foto'\] = 'aparatur/' . $filename;
+            $data['foto'] = 'aparatur/' . $filename;
         }
 
         $aparatur->update($data);

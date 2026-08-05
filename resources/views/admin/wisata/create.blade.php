@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Tambah Wisata - Admin Panel')
 
 @section('content')

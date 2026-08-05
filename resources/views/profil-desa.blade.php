@@ -172,7 +172,7 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         <div class="grid md:grid-cols-2 gap-8 items-center">
             <div class="gsap-up space-y-5">
-                <span class="inline-block text-xs font-black text-amber-600 uppercase tracking-widest bg-amber-50 border border-amber-100 px-4 py-1.5 rounded-full">Potensi Unggulan</span>
+                <span class="inline-block text-xs font-black text-emerald-800 uppercase tracking-widest bg-emerald-50 border border-emerald-100 px-4 py-1.5 rounded-full">Potensi Unggulan</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Kekayaan Alam<br>& Komoditas Desa</h2>
                 <p class="text-slate-500 text-sm leading-relaxed font-medium">Kecamatan Tutur dianugerahi alam pegunungan yang subur, mendukung berbagai komoditas pertanian dan wisata yang bernilai tinggi.</p>
 

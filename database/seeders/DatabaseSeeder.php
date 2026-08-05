@@ -13,11 +13,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Buat akun admin default.
+        // Ganti email & password ini sesuai kebutuhanmu sebelum deploy!
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin Desa',
+            'email' => 'admin@desa-tutur.id',
+            'role' => 'admin',
         ]);
     }
 }

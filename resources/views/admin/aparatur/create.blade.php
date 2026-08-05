@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Tambah Perangkat Desa - Admin')
 
 @section('content')

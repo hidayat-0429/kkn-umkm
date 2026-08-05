@@ -98,52 +98,47 @@
 
 {{-- ===== BERITA GRID ===== --}}
 <section class="container mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 gsap-stagger">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 gsap-stagger">
 
         @forelse($berita as $b)
-        <a href="{{ route('berita.show', $b->slug) }}" class="gsap-item card-berita group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full block" style="opacity:0; transform:translateY(40px)">
-
+        <div class="gsap-item group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full card-berita" style="opacity:0; transform:translateY(40px)">
             {{-- Image --}}
-            <div class="relative overflow-hidden bg-slate-100 aspect-[16/10]">
+            <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
                 @if($b->foto || $b->foto)
-                <img
-                    src="{{ asset('storage/' . ($b->foto ?? $b->foto)) }}"
-                    alt="{{ $b->judul }}"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                >
+                <img src="{{ asset('storage/' . ($b->foto ?? $b->foto)) }}" alt="{{ $b->judul }}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                 @else
                 <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-400 group-hover:scale-105 transition-transform duration-700">
-                    <svg class="w-10 h-10 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2 2 0 00-.586-1.414l-4.5-4.5A2 2 0 0015.5 3H15m3 12h-3"/></svg>
-                    <span class="text-[10px] font-black uppercase tracking-widest">No Image</span>
+                    <svg class="w-8 h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2 2 0 00-.586-1.414l-4.5-4.5A2 2 0 0015.5 3H15m3 12h-3"/></svg>
                 </div>
                 @endif
-                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 {{-- Date badge --}}
-                <span class="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm text-slate-800 text-[9px] font-black px-2.5 py-1.5 rounded-lg shadow-sm border border-slate-200/50 flex items-center gap-1.5 uppercase tracking-wider">
+                <div class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-slate-800 text-[9px] font-black px-2.5 py-1.5 rounded-lg border border-slate-200/60 flex items-center gap-1.5 uppercase tracking-wider shadow-sm">
                     <svg class="w-3.5 h-3.5 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     {{ $b->created_at->format('d M Y') }}
-                </span>
+                </div>
             </div>
 
             {{-- Content --}}
-            <div class="p-6 flex flex-col flex-1">
-                <h3 class="text-lg font-black text-slate-900 leading-snug line-clamp-2 group-hover:text-emerald-800 transition-colors duration-300 mb-3 tracking-tight">
-                    {{ $b->judul }}
-                </h3>
-                <p class="text-slate-500 text-sm line-clamp-3 leading-relaxed font-medium flex-1">
-                    {{ \Illuminate\Support\Str::limit(strip_tags($b->konten ?? $b->isi), 120) }}
-                </p>
+            <div class="p-5 flex flex-col flex-1 gap-3">
+                <div class="flex-1 space-y-1.5">
+                    <h3 class="text-base font-black text-slate-900 line-clamp-2 group-hover:text-emerald-800 transition-colors duration-300 tracking-tight">
+                        {{ $b->judul }}
+                    </h3>
+                    <p class="text-slate-500 text-xs line-clamp-2 leading-relaxed font-medium">
+                        {{ \Illuminate\Support\Str::limit(strip_tags($b->konten ?? $b->isi), 85) }}
+                    </p>
+                </div>
 
-                {{-- Action --}}
-                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-emerald-800 text-xs font-black">
-                    Baca Artikel Lengkap
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                {{-- Action Footer --}}
+                <div class="pt-3 border-t border-slate-100 mt-auto">
+                    <a href="{{ route('berita.show', $b->slug) }}" class="flex items-center justify-center w-full text-[11px] font-black text-emerald-800 bg-emerald-50/80 hover:bg-emerald-800 hover:text-white py-2.5 rounded-xl transition-all duration-300">
+                        Baca Artikel →
+                    </a>
                 </div>
             </div>
-
-        </a>
+        </div>
 
         @empty
         {{-- Empty State --}}

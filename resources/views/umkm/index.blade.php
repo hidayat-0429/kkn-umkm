@@ -4,20 +4,6 @@
 
 @section('content')
 
-<style>
-    @keyframes fadeInUp {
-        from { opacity:0; transform:translateY(24px); }
-        to   { opacity:1; transform:translateY(0); }
-    }
-    .afu { opacity:0; animation:fadeInUp .75s cubic-bezier(.16,1,.3,1) forwards; }
-    .d1{animation-delay:80ms} .d2{animation-delay:200ms} .d3{animation-delay:340ms}
-    .card-umkm {
-        transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
-    }
-    .card-umkm:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.08); }
-    .search-input { transition: all .25s ease; }
-    .search-input:focus { background: white; box-shadow: 0 0 0 4px rgba(16,185,129,0.1); border-color: #10b981; }
-</style>
 
 {{-- ===== HERO ===== --}}
 <section class="relative bg-slate-950 pt-16 pb-32 lg:pt-20 lg:pb-40 overflow-hidden">
@@ -27,17 +13,17 @@
 
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-5">
         <div class="afu d1">
-            <span class="inline-flex items-center gap-2 border border-amber-500/25 bg-amber-500/8 text-amber-400 px-4 py-1.5 rounded-full text-[11px] font-black tracking-widest uppercase">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                Katalog UMKM Desa Tutur
+            <span class="inline-flex items-center gap-2 border border-emerald-800/25 bg-emerald-800/8 text-emerald-400 px-4 py-1.5 rounded-full text-[11px] font-black tracking-widest uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Produk Lokal Berkualitas
             </span>
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12] afu d2">
-            Etalase Produk
-            <span class="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent"> UMKM Lokal</span>
+            Katalog UMKM
+            <span class="bg-gradient-to-r from-emerald-400 to-amber-300 bg-clip-text text-transparent">Desa Tutur</span>
         </h1>
         <p class="text-slate-400 text-base max-w-xl mx-auto leading-relaxed font-medium afu d3">
-            Dukung pergerakan ekonomi desa dengan memilih produk otentik karya warga Tutur. Setiap pembelian langsung menopang kesejahteraan keluarga lokal.
+            Dukung pertumbuhan ekonomi desa dengan menemukan dan membeli produk-produk kreatif buatan asli warga Desa Tutur.
         </p>
     </div>
 </section>
@@ -104,59 +90,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 gsap-stagger">
 
         @forelse($umkms as $umkm)
-        <div class="gsap-item card-umkm group bg-white rounded-3xl overflow-hidden border border-slate-200/60 shadow-sm flex flex-col h-full" style="opacity:0; transform:translateY(40px)">
-
-
-            {{-- Image --}}
-            <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
-                <img
-                    src="{{ $umkm->foto ? asset('storage/' . $umkm->foto) : '' }}"
-                    alt="{{ $umkm->nama_umkm }}"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800'"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                {{-- Kategori badge --}}
-                @if($umkm->kategori)
-                <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-slate-800 text-[9px] font-black px-2 py-1 rounded-lg border border-slate-200/60 uppercase tracking-wider shadow-sm">
-                    {{ $umkm->kategori }}
-                </span>
-                @endif
-            </div>
-
-            {{-- Content --}}
-            <div class="p-5 flex flex-col flex-1 gap-4">
-                <div class="flex-1 space-y-1.5">
-                    <h3 class="text-base font-black text-slate-900 line-clamp-1 group-hover:text-amber-600 transition-colors duration-300">
-                        {{ $umkm->nama_umkm }}
-                    </h3>
-                    <p class="text-slate-500 text-xs line-clamp-2 leading-relaxed font-medium">
-                        {{ \Illuminate\Support\Str::limit($umkm->deskripsi, 90) }}
-                    </p>
-                </div>
-
-                {{-- Card Footer --}}
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 truncate min-w-0">
-                        <div class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
-                            <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                            </svg>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-400 truncate">
-                            {{ \Illuminate\Support\Str::limit($umkm->nama_pemilik ?? $umkm->pemilik ?? 'Warga Desa', 14) }}
-                        </span>
-                    </div>
-                    <a href="{{ route('umkm.show', $umkm->id) }}"
-                       class="shrink-0 text-[11px] font-black text-amber-600 bg-amber-50/80 hover:bg-amber-600 hover:text-white px-3.5 py-2 rounded-xl transition-all duration-300 whitespace-nowrap">
-                        Detail →
-                    </a>
-                </div>
-            </div>
-
-        </div>
+        <x-card-umkm :umkm="$umkm" class="gsap-item" style="opacity:0; transform:translateY(40px)" />
 
         @empty
         {{-- Empty State --}}
@@ -197,13 +131,13 @@
 {{-- ===== CTA: DAFTAR UMKM ===== --}}
 <section class="bg-slate-50 border-t border-slate-100 py-16">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl text-center gsap-up">
-        <div class="w-14 h-14 bg-amber-50 border border-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+        <div class="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
+            <svg class="w-7 h-7 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
         </div>
         <h2 class="text-2xl font-black text-slate-900">Punya Produk Unggulan?</h2>
         <p class="text-slate-500 text-sm font-medium mt-2 mb-6 leading-relaxed">Daftarkan UMKM Anda secara gratis dan jangkau lebih banyak pembeli dari seluruh penjuru daerah.</p>
         <a href="https://wa.me/6285655555555?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20di%20Portal%20Desa%20Tutur" target="_blank"
-           class="inline-flex items-center gap-2.5 bg-amber-600 hover:bg-amber-500 text-white font-black px-7 py-4 rounded-2xl shadow-lg shadow-amber-600/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-sm">
+           class="inline-flex items-center gap-2.5 bg-emerald-800 hover:bg-emerald-500 text-white font-black px-7 py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] text-sm">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
             Daftar via WhatsApp — Gratis
         </a>
@@ -212,10 +146,6 @@
 
 
 @endsection
-
-
-
-
 
 
 

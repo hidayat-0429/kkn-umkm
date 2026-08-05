@@ -1,22 +1,35 @@
-@extends('layouts.app')
-
-@section('title', '404 - Halaman Tidak Ditemukan | Desa Tutur')
-
-@section('content')
-<div class="min-h-[70vh] flex items-center justify-center px-4">
-    <div class="text-center">
-        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-50 text-emerald-800 mb-8">
-            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>404 - Halaman Tidak Ditemukan | Portal Desa Tutur</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-slate-50 font-sans antialiased text-slate-900 flex items-center justify-center min-h-screen overflow-hidden">
+    <div class="relative w-full max-w-2xl px-4 sm:px-6 mx-auto text-center z-10 py-16">
+        {{-- Background elements --}}
+        <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+            <div class="w-64 h-64 bg-emerald-500/20 rounded-full blur-[80px]"></div>
+            <div class="w-64 h-64 bg-emerald-500/20 rounded-full blur-[80px] -ml-20 mt-20"></div>
         </div>
-        <h1 class="text-6xl font-black text-slate-900 mb-4 tracking-tight">404</h1>
-        <h2 class="text-2xl font-bold text-slate-800 mb-4">Halaman Tidak Ditemukan</h2>
-        <p class="text-slate-500 mb-8 max-w-md mx-auto">Maaf, halaman yang Anda cari mungkin telah dihapus, pindah nama, atau tidak pernah ada di portal desa ini.</p>
-        <a href="{{ route('home') }}" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-emerald-800/30 transition-all duration-300 hover:-translate-y-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            Kembali ke Beranda
-        </a>
+
+        <div class="relative z-10">
+            <h1 class="text-[120px] sm:text-[180px] font-black leading-none bg-gradient-to-br from-emerald-600 to-amber-500 bg-clip-text text-transparent opacity-90 drop-shadow-sm">
+                404
+            </h1>
+            <h2 class="text-2xl sm:text-3xl font-black mt-2 mb-4 tracking-tight">Oops! Tersesat di Hutan?</h2>
+            <p class="text-slate-500 text-sm sm:text-base mb-10 max-w-md mx-auto font-medium">
+                Halaman yang Anda cari mungkin telah dipindahkan, diganti namanya, atau memang tidak pernah ada.
+            </p>
+            
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-black px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-800/20 transition-all duration-300 hover:scale-[1.02] active:scale-95 text-sm uppercase tracking-wide">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+        </div>
     </div>
-</div>
-@endsection
-
-
+</body>
+</html>

@@ -36,13 +36,7 @@
     {{-- Content in Hero --}}
     <div class="absolute inset-0 flex flex-col justify-end pb-12">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 afu d1">
-            <nav class="flex items-center gap-2 text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-4">
-                <a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a>
-                <span class="text-slate-500">/</span>
-                <a href="{{ route('umkm') }}" class="hover:text-white transition-colors">UMKM</a>
-                <span class="text-slate-500">/</span>
-                <span class="text-white">{{ $umkm->kategori ?? 'Produk' }}</span>
-            </nav>
+            <x-breadcrumb theme="dark" :links="['UMKM' => route('umkm'), ($umkm->nama_umkm ?? 'Produk') => '']" />
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight max-w-4xl drop-shadow-lg">
                 {{ $umkm->nama_umkm }}
             </h1>
@@ -74,16 +68,16 @@
                 {{-- Deskripsi Card --}}
                 <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-sm border border-slate-200/60">
                     <h2 class="text-xl font-black text-slate-900 flex items-center gap-3 mb-6">
-                        <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span>
+                        <span class="w-1.5 h-6 bg-emerald-500 rounded-full"></span>
                         Profil & Deskripsi Produk
                     </h2>
-                    <div class="prose prose-slate max-w-none text-slate-600 text-[15px] leading-relaxed font-medium">
+                    <div class="prose prose-emerald prose-slate max-w-none text-slate-600 text-[15px] leading-relaxed font-medium">
                         {!! nl2br(e($umkm->deskripsi)) !!}
                     </div>
                 </div>
 
                 {{-- Tips Berbelanja --}}
-                <div class="bg-gradient-to-br from-emerald-50 to-amber-50/50 border border-emerald-100 p-6 sm:p-8 rounded-3xl">
+                <div class="bg-gradient-to-br from-emerald-50 to-emerald-50/50 border border-emerald-100 p-6 sm:p-8 rounded-3xl">
                     <h4 class="text-sm font-black text-emerald-800 uppercase tracking-widest mb-4 flex items-center gap-2">
                         <svg class="w-5 h-5 text-emerald-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         Tips Berbelanja Aman & Nyaman
@@ -175,7 +169,7 @@
 
                         @if($umkm->alamat)
                         <a href="{{ $mapsUrl }}" target="_blank"
-                           class="flex items-center justify-center gap-2.5 w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-black py-4 rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all duration-300">
+                           class="flex items-center justify-center gap-2.5 w-full bg-emerald-500 hover:bg-emerald-800 text-white text-sm font-black py-4 rounded-2xl shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all duration-300">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                             Buka di Google Maps
                         </a>

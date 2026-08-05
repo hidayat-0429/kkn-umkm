@@ -1,5 +1,4 @@
-@extends('layouts.app')
-
+@extends('layouts.admin')
 @section('title', 'Edit Perangkat Desa - Admin')
 
 @section('content')
@@ -17,10 +16,10 @@
     {{-- HEADER BANNER --}}
     <div class="relative bg-slate-950 rounded-[32px] p-6 sm:p-10 text-white shadow-xl mb-8 overflow-hidden border border-slate-900">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.12),transparent_50%)]"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-amber-500/10 rounded-full blur-[80px]"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-600/10 rounded-full blur-[80px]"></div>
         <div class="relative z-10 space-y-4">
-            <span class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
-                <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
+            <span class="inline-flex items-center gap-1.5 bg-emerald-600/10 border border-emerald-600/20 text-emerald-400 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
                 Mode Edit
             </span>
             <h1 class="text-3xl sm:text-4xl font-black tracking-tight">Edit Perangkat Desa</h1>
