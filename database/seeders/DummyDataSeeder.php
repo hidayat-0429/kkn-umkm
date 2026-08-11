@@ -114,22 +114,22 @@ class DummyDataSeeder extends Seeder
             [
                 'judul' => 'Penyaluran Bantuan Bibit Apel Unggul untuk Petani Desa Tutur',
                 'isi' => '<p>Pada hari ini, Pemerintah Desa Tutur bersama dengan Dinas Pertanian Kabupaten Pasuruan telah menyalurkan lebih dari 5.000 bibit apel varietas manalagi kepada 10 kelompok tani setempat.</p><p>Program ini bertujuan untuk meremajakan perkebunan apel warga yang mulai menua, serta meningkatkan kualitas panen di musim depan. Kepala Desa berharap bantuan ini dapat mengembalikan kejayaan apel Tutur sebagai komoditas utama.</p>',
-                'gambar' => '',
+                'foto' => '',
             ],
             [
                 'judul' => 'Kerja Bakti Rutin Pembangunan Drainase Dusun Krajan',
-                'isi' => '<p>Menghadapi musim penghujan, warga Dusun Krajan melaksanakan kerja bakti massal pada akhir pekan. Kegiatan difokuskan pada pembersihan selokan dan perbaikan drainase sepanjang 500 meter di area jalan utama desa.</p><p>Kegiatan ini merupakan wujud nyata gotong royong warga Desa Tutur dalam mencegah potensi genangan air yang bisa merusak jalan aspal desa.</p>',
-                'gambar' => '',
+                'isi' => '<p>Menghadapi musim penghujan, warga Dusun Krajan melaksanakan kerja bakti massal pada akhir pekan. Kegiatan difokuskan pada pembersihan selokan and perbaikan drainase sepanjang 500 meter di area jalan utama desa.</p><p>Kegiatan ini merupakan wujud nyata gotong royong warga Desa Tutur dalam mencegah potensi genangan air yang bisa merusak jalan aspal desa.</p>',
+                'foto' => '',
             ],
             [
                 'judul' => 'Sukses Digelar! Festival Susu Nusantara 2026 di Nongkojajar',
                 'isi' => '<p>Festival Susu Nusantara yang diadakan di lapangan desa telah berlangsung dengan sangat meriah. Acara ini dihadiri oleh ribuan pengunjung dari berbagai wilayah.</p><p>Dalam acara ini, UMKM lokal berkesempatan menjajakan produk olahan susu, mulai dari yogurt, keju, hingga permen karamel susu. Puncak acara dimeriahkan dengan minum susu segar gratis untuk 2.000 anak sekolah dasar.</p>',
-                'gambar' => '',
+                'foto' => '',
             ],
             [
                 'judul' => 'Sosialisasi Kesehatan Stunting di Posyandu Melati',
                 'isi' => '<p>Sebagai upaya preventif masalah gizi pada balita, Puskesmas Tutur mengadakan sosialisasi pencegahan stunting kepada ibu-ibu PKK dan kader Posyandu.</p><p>Para peserta diberikan edukasi pentingnya asupan protein hewani, salah satunya dengan memanfaatkan susu sapi murni yang melimpah di desa kita, serta telur dan ikan laut. Diharapkan generasi penerus Desa Tutur tumbuh sehat dan cerdas.</p>',
-                'gambar' => '',
+                'foto' => '',
             ]
         ];
 
@@ -138,7 +138,7 @@ class DummyDataSeeder extends Seeder
                 'judul' => $berita['judul'],
                 'slug' => Str::slug($berita['judul']),
                 'isi' => $berita['isi'],
-                'gambar' => $berita['gambar']
+                'foto' => $berita['foto']
             ]);
         }
     }

@@ -13,12 +13,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Buat akun admin default.
+        // 1. Buat akun admin default.
         // Ganti email & password ini sesuai kebutuhanmu sebelum deploy!
         User::factory()->create([
             'name' => 'Admin Desa',
             'email' => 'admin@desa-tutur.id',
             'role' => 'admin',
         ]);
+
+        // 2. Jalankan Seeder Pengaturan & Peta
+        $this->call(SettingSeeder::class);
+
+        // 3. Jalankan Seeder Perangkat Desa (Aparatur)
+        $this->call(AparaturSeeder::class);
+
+        // 4. Jalankan Seeder Dummy Data (UMKM, Wisata, Berita)
+        $this->call(DummyDataSeeder::class);
     }
 }
